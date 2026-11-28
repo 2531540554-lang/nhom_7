@@ -1,0 +1,36 @@
+{{#vua_ban}}<div class="thong-bao ok khong-in">Bán vé thành công! Hãy in vé hoặc đọc thông tin vé cho khách.</div>{{/vua_ban}}
+
+<div class="khung">
+    <h3>Thông tin đơn</h3>
+    <dl class="cap-thong-tin">
+        <dt>Mã đơn</dt><dd>#{{don.ma_don}} <span class="badge {{don.trang_thai|mau_tt}}">{{don.trang_thai|ten_tt}}</span></dd>
+        <dt>Thời gian bán</dt><dd>{{don.ngay_dat|ngay_gio}} ({{#don.la_quay}}Quầy{{/don.la_quay}}{{^don.la_quay}}{{don.kenh_dat}}{{/don.la_quay}})</dd>
+        <dt>Nhân viên bán</dt><dd>{{don.ten_nv}}</dd>
+        <dt>Khách hàng</dt><dd>{{#co_khach}}{{don.ho_ten}} · {{don.so_dien_thoai}}{{/co_khach}}{{^co_khach}}Khách lẻ{{/co_khach}}</dd>
+        <dt>Tổng tiền vé</dt><dd>{{don.tong_tien_truoc_giam|tien}}</dd>
+        <dt>Voucher</dt><dd>{{#co_voucher}}{{don.ma_code}} (−{{don.tien_giam|tien}}){{/co_voucher}}{{^co_voucher}}Không dùng{{/co_voucher}}</dd>
+        <dt>Khách thanh toán</dt><dd><b>{{don.tong_thanh_toan|tien}}</b> — {{phuong_thuc|phuong_thuc}}</dd>
+        {{#co_tien_dua}}<dt>Tiền khách đưa</dt><dd>{{tien_dua|tien}} &nbsp;→ <b>Tiền thừa trả khách: {{tien_thua|tien}}</b></dd>{{/co_tien_dua}}
+    </dl>
+</div>
+
+<h3 style="color:var(--hong-dam);margin-bottom:10px">Vé ({{so_ve}} vé)</h3>
+{{#cac_ve}}
+<div class="ve-in">
+    <div>
+        <h4>{{ten_phim}} <small>({{do_tuoi}})</small></h4>
+        <div>🏢 {{ten_rap}} - {{ten_phong}}</div>
+        <div>🕒 {{thoi_gian_bat_dau|ngay_gio}}</div>
+        <div>💺 {{ten_loai}} · {{gia_ve|tien}} · <span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></div>
+        <div class="ma">Mã vé: {{ma_qr}}</div>
+    </div>
+    <div class="ghe-lon">{{ten_ghe}}<br><small style="font-size:12px;color:#8a7a80">Vé #{{ma_ve}}</small></div>
+</div>
+{{/cac_ve}}
+{{^cac_ve}}<p class="rong">Đơn này không còn vé (đơn đã hủy).</p>{{/cac_ve}}
+
+<div class="hang-nut khong-in">
+    {{#co_ve}}<button type="button" class="nut chinh" onclick="window.print()">🖨️ In vé</button>{{/co_ve}}
+    <a href="index.php?trang=ban_ve" class="nut">Bán đơn tiếp theo</a>
+    <a href="index.php?trang=don_ban" class="nut">Danh sách đơn</a>
+</div>

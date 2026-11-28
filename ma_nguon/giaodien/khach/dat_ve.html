@@ -1,0 +1,64 @@
+<main class="main-content">
+    <h2 class="muc">Thông tin đặt vé</h2>
+
+    <div class="dv-luu-y"><b>Lưu ý:</b> vé đã thanh toán không hoàn / đổi. Vui lòng kiểm tra kỹ phim, suất chiếu và ghế trước khi thanh toán.
+        Phim có phân loại độ tuổi, khách chưa đủ tuổi quy định sẽ không được vào phòng chiếu.</div>
+    {{#loi}}<p class="dv-loi">{{loi}}</p>{{/loi}}
+    {{#thong_bao}}<p class="dv-ok">{{thong_bao}}</p>{{/thong_bao}}
+
+    {{#gio}}
+        <div class="dv-phim">
+            {{#poster}}<img class="dv-anh" src="{{poster}}" alt="">{{/poster}}{{^poster}}<div class="dv-anh">🎬</div>{{/poster}}
+            <div class="dv-chi-tiet">
+                <h3>{{ten_phim}} <small>({{do_tuoi}})</small></h3>
+                <p>🏢 {{ten_rap}} - {{ten_phong}} ({{loai_phong}})</p>
+                <p>📍 {{dia_chi}}</p>
+                <p>🕒 {{thoi_gian_bat_dau|ngay_gio}} | {{thoi_luong}} phút</p>
+                <p>💺 Ghế:
+                    {{#ghe}}<span class="dv-ghe">{{ten_ghe}} <small>({{ten_loai}} - {{gia_ve|tien}})</small></span>{{/ghe}}
+                </p>
+                <a href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}">Đổi ghế</a>
+            </div>
+        </div>
+    {{/gio}}
+
+    <div class="dv-khung">
+        <b>Voucher</b>
+        {{#voucher}}
+            <form method="POST" class="dv-dong">
+                <input type="hidden" name="csrf" value="{{csrf}}">
+                <span class="dv-tag">{{ma_code}} (−{{giam|tien}})</span>
+                <input type="hidden" name="hanh_dong" value="bo_voucher">
+                <button type="submit" class="nut">Bỏ voucher</button>
+            </form>
+        {{/voucher}}
+        {{^voucher}}
+            <form method="POST" class="dv-dong">
+                <input type="hidden" name="csrf" value="{{csrf}}">
+                <input type="hidden" name="hanh_dong" value="ap_voucher">
+                <input type="text" name="ma_code" placeholder="Nhập mã voucher" class="dv-input">
+                <button type="submit" class="nut">Áp dụng</button>
+            </form>
+            {{#co_goi_y}}<small>Gợi ý: {{#goi_y}}<span class="dv-tag">{{ma_code}}</span> {{/goi_y}}</small>{{/co_goi_y}}
+        {{/voucher}}
+    </div>
+
+    <div class="dv-khung">
+        <b>Thông tin người đặt</b>
+        <p>👤 {{nguoi_dat.ho_ten}}</p>
+        <p>✉️ {{nguoi_dat.email}} &nbsp; 📞 {{nguoi_dat.so_dien_thoai}}</p>
+        <small>Vé điện tử được gắn với tài khoản này. <a href="index.php?trang=thong_tin">Chỉnh sửa thông tin khách hàng</a></small>
+    </div>
+
+    <div class="dv-tong">
+        <p>Giá vé: <b>{{tong|tien}}</b></p>
+        <p>Voucher: <b>{{#giam}}−{{giam|tien}}{{/giam}}{{^giam}}0 đ{{/giam}}</b></p>
+        <p class="dv-tam-tinh">Tạm tính: <span>{{tam_tinh|tien}}</span></p>
+        <form method="POST">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <input type="hidden" name="hanh_dong" value="thanh_toan">
+            <a class="nut" href="index.php?trang=gio_hang">Quay lại giỏ vé</a>
+            <button type="submit" class="btn-submit" style="width:auto; padding:10px 40px;">Thanh toán</button>
+        </form>
+    </div>
+</main>

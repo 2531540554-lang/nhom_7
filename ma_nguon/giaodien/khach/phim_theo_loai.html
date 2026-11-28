@@ -1,0 +1,18 @@
+<main class="main-content">
+    <h2 class="muc">{{#tu_khoa}}Kết quả tìm kiếm: "{{tu_khoa}}"{{/tu_khoa}}{{^tu_khoa}}Phim theo thể loại{{/tu_khoa}}</h2>
+    <div>
+        {{#cac_tab}}
+            <a class="tab {{lop}}" href="{{link}}">{{ten}}</a>
+        {{/cac_tab}}
+    </div>
+    <div style="margin:10px 0 20px;">
+        {{#cac_chip}}
+            <a class="chip {{lop}}" href="{{link}}">{{ten}}</a>
+        {{/cac_chip}}
+    </div>
+    <p style="margin-bottom:12px; color:#777;">Tìm thấy {{so_phim}} phim</p>
+    <div class="luoi-phim">
+        {{#cac_phim}}{{> khach/the_phim}}{{/cac_phim}}
+        {{^cac_phim}}<p>Chưa có phim.</p>{{/cac_phim}}
+    </div>
+</main>

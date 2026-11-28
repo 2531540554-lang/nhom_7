@@ -1,0 +1,190 @@
+
+.auth-container {
+    max-width: 480px;
+    margin: 20px auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(216, 27, 96, 0.12);
+    border: 1px solid var(--accent-cream);
+}
+
+.auth-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--accent-cream);
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: var(--dark-pink);
+    border-bottom: 3px solid var(--dark-pink);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input, 
+.form-group select {
+    padding: 10px 14px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: var(--dark-pink);
+}
+
+.btn-submit {
+    background-color: var(--dark-pink);
+    color: var(--white);
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--hover-pink);
+}
+
+.forgot-pass {
+    text-align: right;
+    font-size: 13px;
+    color: var(--dark-pink);
+    text-decoration: none;
+}
+
+.hidden { 
+    display: none; 
+}
+
+/* Khung chứa form Đăng nhập Nội bộ (Staff / Admin) */
+.internal-auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.internal-box {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid var(--dark-pink);
+    text-align: center;
+}
+
+.internal-box h2 {
+    font-size: 22px;
+    color: var(--dark-pink);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.internal-box p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.btn-internal-login {
+    width: 100%;
+    background-color: var(--dark-pink);
+    color: var(--white);
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-internal-login:hover {
+    background-color: var(--hover-pink);
+}
+
+.internal-title {
+    font-weight: bold; 
+    color: var(--dark-pink); 
+    font-size: 14px;
+}
+
+
+.captcha-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.captcha-wrapper input {
+    flex: 1;
+}
+
+.captcha-code-display {
+    background-color: var(--accent-cream, #FCE4EC);
+    color: var(--dark-pink, #D81B60);
+    font-weight: bold;
+    font-size: 18px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    letter-spacing: 3px;
+    border: 1px dashed var(--dark-pink, #D81B60);
+    user-select: none;
+}
+
+.btn-refresh-captcha {
+    background: none;
+    border: none;
+    color: var(--dark-pink, #D81B60);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.btn-refresh-captcha:hover {
+    opacity: 0.7;
+}
+

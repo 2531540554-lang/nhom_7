@@ -1,0 +1,13 @@
+<main class="main-content">
+    <h2 class="muc" id="phimdangchieu">Phim đang chiếu</h2>
+    <div class="luoi-phim">
+        {{#dang_chieu}}{{> khach/the_phim}}{{/dang_chieu}}
+        {{^dang_chieu}}<p>Chưa có phim.</p>{{/dang_chieu}}
+    </div>
+
+    <h2 class="muc">Phim sắp chiếu</h2>
+    <div class="luoi-phim">
+        {{#sap_chieu}}{{> khach/the_phim}}{{/sap_chieu}}
+        {{^sap_chieu}}<p>Chưa có phim.</p>{{/sap_chieu}}
+    </div>
+</main>

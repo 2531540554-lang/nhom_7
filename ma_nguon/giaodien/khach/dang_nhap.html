@@ -1,0 +1,26 @@
+<main class="main-content">
+    <div class="auth-container">
+        <div class="auth-tabs">
+            <a class="tab-btn active" href="index.php?trang=dang_nhap" style="text-decoration:none;">Đăng Nhập</a>
+            <a class="tab-btn" href="index.php?trang=dang_ky" style="text-decoration:none;">Đăng Ký</a>
+        </div>
+        {{#dang_ky_ok}}<p style="color:#43A047; margin-bottom:10px;">Đăng ký thành công! Mời bạn đăng nhập.</p>{{/dang_ky_ok}}
+        {{#loi}}<p style="color:#D81B60; margin-bottom:10px;">{{loi}}</p>{{/loi}}
+
+        <form method="POST" class="auth-form">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <div class="form-group"><label>Email / Số điện thoại</label><input type="text" name="tai_khoan" value="{{tai_khoan}}" required></div>
+            <div class="form-group"><label>Mật khẩu</label><input type="password" name="mat_khau" required></div>
+            <div class="form-group">
+                <label>Mã xác nhận (CAPTCHA)</label>
+                <div class="captcha-wrapper">
+                    <input type="text" name="captcha" placeholder="Nhập mã" required>
+                    <span class="captcha-code-display">{{captcha}}</span>
+                    <a class="btn-refresh-captcha" href="index.php?trang=dang_nhap&amp;quay_lai={{quay_lai}}" style="text-decoration:none;">Đổi mã</a>
+                </div>
+            </div>
+            <label style="font-size:14px;"><input type="checkbox" name="ghi_nho"> Ghi nhớ đăng nhập</label>
+            <button type="submit" class="btn-submit">ĐĂNG NHẬP</button>
+        </form>
+    </div>
+</main>

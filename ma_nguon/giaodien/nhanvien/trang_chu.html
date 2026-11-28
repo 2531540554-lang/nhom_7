@@ -1,0 +1,33 @@
+<!-- === Thẻ thống kê ca làm hôm nay === -->
+<div class="luoi-thong-ke">
+    <div class="the-tk"><small>🧾 Đơn đã bán hôm nay</small><b>{{ban.so_don}}</b><span>đơn bán tại quầy</span></div>
+    <div class="the-tk"><small>🎟️ Vé đã bán</small><b>{{so_ve_ban}}</b><span>vé trong ca</span></div>
+    <div class="the-tk"><small>💰 Doanh thu ca</small><b>{{ban.doanh_thu|tien}}</b><span>đã thu hôm nay</span></div>
+    <div class="the-tk"><small>✅ Vé đã soát</small><b>{{so_ve_soat}}</b><span>khách đã vào rạp</span></div>
+</div>
+
+<!-- === Suất chiếu hôm nay === -->
+<div class="khung">
+    <h3>Suất chiếu hôm nay ({{hom_nay}})</h3>
+    {{#co_suat}}
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Giờ chiếu</th><th>Phim</th><th>Phòng</th><th class="phai">Giá cơ bản</th><th class="giua">Còn trống</th><th class="giua">Thao tác</th></tr>
+        {{#cac_suat}}
+        <tr>
+            <td><b>{{thoi_gian_bat_dau|gio}}</b></td>
+            <td>{{ten_phim}} <small>({{do_tuoi}})</small></td>
+            <td>{{ten_phong}}{{#hien_ten_rap}}<br><small>{{ten_rap}}</small>{{/hien_ten_rap}}</td>
+            <td class="phai">{{gia_co_ban|tien}}</td>
+            <td class="giua">{{con_trong}} / {{tong_ghe}}</td>
+            <td class="giua">
+                {{#da_chieu}}<span class="badge xam">Đã chiếu</span>{{/da_chieu}}
+                {{#het_ve}}<span class="badge do">Hết vé</span>{{/het_ve}}
+                {{#con_ve}}<a href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}" class="nut nho chinh">Bán vé</a>{{/con_ve}}
+            </td>
+        </tr>
+        {{/cac_suat}}
+    </table></div>
+    {{/co_suat}}
+    {{^co_suat}}<p class="rong">Hôm nay chưa có suất chiếu nào.</p>{{/co_suat}}
+    <p style="margin-top:10px"><a href="index.php?trang=ban_ve">Xem suất chiếu của ngày khác →</a></p>
+</div>

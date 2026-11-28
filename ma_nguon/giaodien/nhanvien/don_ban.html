@@ -1,0 +1,33 @@
+<div class="khung">
+    <form method="GET" class="thanh-loc">
+        <input type="hidden" name="trang" value="don_ban">
+        <input type="hidden" name="loc" value="1">
+        <input type="text" name="keyword" value="{{tu_khoa}}" placeholder="Mã đơn, tên / SĐT khách...">
+        <select name="pham_vi">
+            {{#cac_pham_vi}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_pham_vi}}
+        </select>
+        Từ <input type="date" name="tu_ngay" value="{{tu_ngay}}">
+        đến <input type="date" name="den_ngay" value="{{den_ngay}}">
+        <button type="submit" class="nut">Tìm kiếm</button>
+        <a href="index.php?trang=don_ban&amp;loc=1" class="nut">Xem tất cả ngày</a>
+    </form>
+    <p style="margin-bottom:10px">Tìm thấy <b>{{tong}}</b> đơn — tổng đã thu: <b>{{tong_tien|tien}}</b></p>
+
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Mã đơn</th><th>Thời gian</th><th>Khách hàng</th><th class="giua">Số vé</th><th class="phai">Thanh toán</th><th>Nơi bán</th><th>Trạng thái</th><th class="giua">Thao tác</th></tr>
+        {{#cac_don}}
+        <tr>
+            <td><b>#{{ma_don}}</b></td>
+            <td>{{ngay_dat|ngay_gio}}</td>
+            <td>{{#ho_ten}}{{ho_ten}}<br><small>{{so_dien_thoai}}</small>{{/ho_ten}}{{^ho_ten}}Khách lẻ{{/ho_ten}}</td>
+            <td class="giua">{{so_ve}}</td>
+            <td class="phai"><b>{{tong_thanh_toan|tien}}</b></td>
+            <td>{{#la_quay}}Quầy<br><small>{{ten_nv}}</small>{{/la_quay}}{{^la_quay}}{{kenh_dat}}{{/la_quay}}</td>
+            <td><span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></td>
+            <td class="giua"><a href="index.php?trang=in_ve&amp;don={{ma_don}}" class="nut nho">Xem / In vé</a></td>
+        </tr>
+        {{/cac_don}}
+        {{^cac_don}}<tr><td colspan="8" class="rong">Không tìm thấy đơn nào.</td></tr>{{/cac_don}}
+    </table></div>
+    {{> chung/phan_trang}}
+</div>

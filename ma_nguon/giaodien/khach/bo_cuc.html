@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{tieu_de}} - URA CINEMA</title>
+    <link rel="stylesheet" href="css/chung.css">
+    <link rel="stylesheet" href="css/dangnhap_dangky.css">
+    <link rel="stylesheet" href="css/the_phim.css">
+</head>
+<body>
+<header class="header-container">
+    <nav class="main-navbar">
+        <a href="index.php" class="brand-logo">URA<span>CINEMA</span></a>
+        <ul class="main-menu">
+            <li><a href="index.php#phimdangchieu">Phim đang chiếu</a></li>
+            <li><a href="index.php?trang=danh_muc">Thể loại</a></li>
+            <li><a href="index.php?trang=gio_hang">Giỏ vé ({{so_ve_trong_gio}})</a></li>
+        </ul>
+        <div class="user-action">
+            {{#da_dang_nhap}}
+                <a href="index.php?trang=thong_tin" class="btn-auth">{{ten_khach}}</a>
+                <a href="index.php?trang=dang_xuat">Thoát</a>
+            {{/da_dang_nhap}}
+            {{^da_dang_nhap}}
+                <a href="index.php?trang=dang_nhap" class="btn-auth">ĐK / ĐN</a>
+            {{/da_dang_nhap}}
+        </div>
+    </nav>
+    <div class="sub-navbar">
+        <form action="index.php" method="GET" class="search-form">
+            <input type="hidden" name="trang" value="phim_theo_loai">
+            <input type="text" name="keyword" placeholder="Nhập tên phim để tìm kiếm nhanh..." required>
+            <button type="submit">Tìm kiếm</button>
+        </form>
+    </div>
+</header>
+{{{noi_dung_trang}}}
+<footer class="footer-container"><p>&copy; NHOM 7 URA CINEMA.</p></footer>
+</body>
+</html>

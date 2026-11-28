@@ -1,0 +1,71 @@
+<p style="margin-bottom:14px"><a href="index.php?trang=nguoi_dung">← Quay lại danh sách người dùng</a></p>
+
+<div class="khung">
+    {{#loi}}<div class="thong-bao loi">{{loi}}</div>{{/loi}}
+    <form method="POST">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <div class="form-luoi">
+            <div class="o-nhap">
+                <label>Họ tên (*)</label>
+                <input type="text" name="ho_ten" value="{{f.ho_ten}}" maxlength="100" required>
+            </div>
+            <div class="o-nhap">
+                <label>Email (*)</label>
+                <input type="email" name="email" value="{{f.email}}" maxlength="100" required>
+            </div>
+            <div class="o-nhap">
+                <label>Số điện thoại (*)</label>
+                <input type="text" name="sdt" value="{{f.so_dien_thoai}}" maxlength="11" required>
+            </div>
+            <div class="o-nhap">
+                <label>Ngày sinh</label>
+                <input type="date" name="ngay_sinh" value="{{f.ngay_sinh}}">
+            </div>
+            <div class="o-nhap">
+                <label>Khu vực / Tỉnh thành</label>
+                <input type="text" name="khu_vuc" value="{{f.khu_vuc}}" maxlength="50">
+            </div>
+            <div class="o-nhap">
+                <label>Hạng thành viên</label>
+                <select name="ma_hang">
+                    {{#cac_hang}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_hang}}
+                </select>
+            </div>
+            <div class="o-nhap het">
+                <label>Đặt lại mật khẩu</label>
+                <input type="password" name="mat_khau_moi" autocomplete="new-password" placeholder="Để trống nếu không đổi mật khẩu">
+                <small>Chỉ nhập khi khách quên mật khẩu. Mật khẩu mới tối thiểu 6 ký tự và được mã hóa trước khi lưu.</small>
+            </div>
+            <div class="o-nhap">
+                <label>Điểm tích lũy</label>
+                <input type="text" value="{{khach.diem_tich_luy}}" disabled>
+            </div>
+            <div class="o-nhap">
+                <label>Tổng chi tiêu</label>
+                <input type="text" value="{{khach.tong_chi_tieu|tien}}" disabled>
+            </div>
+        </div>
+        <div class="hang-nut">
+            <button type="submit" class="nut chinh">Lưu thay đổi</button>
+            <a href="index.php?trang=nguoi_dung" class="nut">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+<div class="khung">
+    <h3>Đơn đặt vé gần đây</h3>
+    {{#co_don}}
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Mã đơn</th><th>Ngày đặt</th><th class="phai">Thanh toán</th><th>Trạng thái</th></tr>
+        {{#cac_don}}
+        <tr>
+            <td><a href="index.php?trang=chi_tiet_don&amp;id={{ma_don}}">#{{ma_don}}</a></td>
+            <td>{{ngay_dat|ngay_gio}}</td>
+            <td class="phai">{{tong_thanh_toan|tien}}</td>
+            <td><span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></td>
+        </tr>
+        {{/cac_don}}
+    </table></div>
+    {{/co_don}}
+    {{^co_don}}<p class="rong">Khách này chưa đặt vé lần nào.</p>{{/co_don}}
+</div>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{tieu_de}} - Quầy vé URA CINEMA</title>
+    <link rel="stylesheet" href="../css/nhanvien.css">
+</head>
+<body>
+<div class="adm">
+    <aside class="adm-menu">
+        <a href="index.php" class="adm-logo">URA<span>QUẦY VÉ</span></a>
+        <nav>
+            {{#menu}}
+                <a href="{{link}}" class="{{lop}}">{{ten}}</a>
+            {{/menu}}
+        </nav>
+        <div class="adm-duoi">
+            👤 {{ten_nhan_vien}}<br>🏢 {{ten_rap}}
+            <a href="../index.php" target="_blank">Xem website</a>
+            <a href="index.php?trang=dang_xuat">Đăng xuất</a>
+        </div>
+    </aside>
+    <main class="adm-noidung">
+        <h1 class="adm-tieu-de">{{tieu_de}}</h1>
+        {{#flash}}<div class="thong-bao {{loai}}">{{chu}}</div>{{/flash}}
+        {{{noi_dung_trang}}}
+    </main>
+</div>
+</body>
+</html>

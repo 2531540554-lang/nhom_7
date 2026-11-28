@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập nhân viên - URA CINEMA</title>
+    <link rel="stylesheet" href="../css/nhanvien.css">
+</head>
+<body>
+<div class="dang-nhap-nen">
+    <div class="dang-nhap-hop">
+        <h1>URA QUẦY VÉ</h1>
+        <p class="phu">Đăng nhập nhân viên bán vé</p>
+        {{#loi}}<div class="thong-bao loi">{{loi}}</div>{{/loi}}
+        <form method="POST">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <div class="o-nhap">
+                <label>Tên đăng nhập</label>
+                <input type="text" name="ten_dang_nhap" value="{{ten_dang_nhap}}" required autofocus>
+            </div>
+            <div class="o-nhap">
+                <label>Mật khẩu</label>
+                <input type="password" name="mat_khau" required>
+            </div>
+            <button type="submit" class="nut chinh">Đăng nhập</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

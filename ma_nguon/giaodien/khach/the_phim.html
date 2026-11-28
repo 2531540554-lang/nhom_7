@@ -1,0 +1,9 @@
+<div class="the-phim">
+    {{#poster}}<img class="anh" src="{{poster}}" alt="">{{/poster}}{{^poster}}<div class="anh">🎬</div>{{/poster}}
+    <h3>{{ten_phim}}</h3><small>{{thoi_luong}} phút | {{do_tuoi}}</small>
+    <div class="nut-phim">
+        {{#co_trailer}}<a href="index.php?trang=chi_tiet_phim&amp;id={{ma_phim}}#trailer">Trailer</a>{{/co_trailer}}
+        <a href="index.php?trang=chi_tiet_phim&amp;id={{ma_phim}}">Chi tiết</a>
+        <a class="dat" href="index.php?trang=chon_suat&amp;phim={{ma_phim}}">Đặt vé</a>
+    </div>
+</div>

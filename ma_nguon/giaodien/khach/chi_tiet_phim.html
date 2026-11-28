@@ -1,0 +1,36 @@
+<main class="main-content">
+    <div class="chi-tiet">
+        {{#phim.poster}}<img class="anh-lon" src="{{phim.poster}}" alt="">{{/phim.poster}}{{^phim.poster}}<div class="anh-lon">🎬</div>{{/phim.poster}}
+        <div class="thong-tin">
+            <h2>{{phim.ten_phim}}</h2>
+            <p><b>Thể loại:</b> {{the_loai}}</p>
+            <p><b>Thời lượng:</b> {{phim.thoi_luong}} phút | <b>Độ tuổi:</b> {{phim.do_tuoi}}</p>
+            <p><b>Khởi chiếu:</b> {{phim.ngay_khoi_chieu|ngay}}</p>
+            <p><b>Đạo diễn:</b> {{phim.dao_dien}}</p>
+            <p><b>Diễn viên:</b> {{phim.dien_vien}}</p>
+            <p><b>Ngôn ngữ:</b> {{phim.ngon_ngu}} | <b>Quốc gia:</b> {{phim.quoc_gia}}</p>
+            <p><b>Đánh giá:</b> {{danh_gia_chu}}</p>
+            <p>{{phim.mo_ta}}</p>
+            <p style="color:#D81B60;"><b>Lưu ý:</b> phim phân loại {{phim.do_tuoi}}.</p>
+            {{#dang_chieu}}<a class="nut chinh" href="index.php?trang=chon_suat&amp;phim={{phim.ma_phim}}">Mua vé</a>{{/dang_chieu}}
+            {{#trailer_nhung}}<a class="nut" href="#trailer">Xem trailer</a>{{/trailer_nhung}}
+        </div>
+    </div>
+    {{#trailer_nhung}}
+        <section id="trailer" style="margin:28px 0;scroll-margin-top:85px;">
+            <h3 class="muc">Trailer phim</h3>
+            <div style="position:relative;width:100%;aspect-ratio:16/9;max-width:900px;">
+                <iframe src="{{trailer_nhung}}" title="Trailer {{phim.ten_phim}}"
+                    style="width:100%;height:100%;border:0;border-radius:12px;"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </section>
+    {{/trailer_nhung}}
+    <h3 class="muc">Đánh giá ({{so_luot}})</h3>
+    {{#cac_danh_gia}}
+        <div class="the-danh-gia"><b>{{ho_ten}}</b> - {{sao}}<br>{{noi_dung}}
+            <br><small>{{ngay_danh_gia|ngay}}</small></div>
+    {{/cac_danh_gia}}
+    {{^cac_danh_gia}}<p>Chưa có đánh giá nào.</p>{{/cac_danh_gia}}
+</main>

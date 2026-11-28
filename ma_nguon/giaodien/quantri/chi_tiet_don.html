@@ -1,0 +1,79 @@
+<p style="margin-bottom:14px"><a href="index.php?trang=don_hang">← Quay lại danh sách đơn</a></p>
+
+<div class="hai-cot">
+    <div class="khung">
+        <h3>Thông tin đơn</h3>
+        <dl class="cap-thong-tin">
+            <dt>Mã đơn</dt><dd>#{{don.ma_don}}</dd>
+            <dt>Trạng thái</dt><dd><span class="badge {{don.trang_thai|mau_tt}}">{{don.trang_thai|ten_tt}}</span></dd>
+            <dt>Ngày đặt</dt><dd>{{don.ngay_dat|ngay_gio}} ({{don.kenh_dat}})</dd>
+            <dt>Tổng tiền vé</dt><dd>{{don.tong_tien_truoc_giam|tien}}</dd>
+            <dt>Voucher</dt><dd>{{#co_voucher}}{{don.ma_code}} (−{{don.tien_giam|tien}}){{/co_voucher}}{{^co_voucher}}Không dùng{{/co_voucher}}</dd>
+            <dt>Khách thanh toán</dt><dd><b>{{don.tong_thanh_toan|tien}}</b></dd>
+        </dl>
+    </div>
+    <div class="khung">
+        <h3>Khách hàng</h3>
+        {{#co_khach}}
+        <dl class="cap-thong-tin">
+            <dt>Họ tên</dt><dd><a href="index.php?trang=sua_nguoi_dung&amp;id={{don.ma_khach_hang}}">{{don.ho_ten}}</a></dd>
+            <dt>Email</dt><dd>{{don.email}}</dd>
+            <dt>Số điện thoại</dt><dd>{{don.so_dien_thoai}}</dd>
+        </dl>
+        {{/co_khach}}
+        {{^co_khach}}<p class="rong">Không có thông tin khách (đặt tại quầy hoặc tài khoản đã xóa).</p>{{/co_khach}}
+    </div>
+</div>
+
+<div class="khung">
+    <h3>Vé trong đơn ({{so_ve}} vé)</h3>
+    {{#so_ve}}
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Phim</th><th>Rạp / phòng</th><th>Giờ chiếu</th><th class="giua">Ghế</th><th>Loại</th><th class="phai">Giá vé</th><th>Trạng thái</th></tr>
+        {{#cac_ve}}
+        <tr>
+            <td>{{ten_phim}}</td>
+            <td>{{ten_rap}} - {{ten_phong}}</td>
+            <td>{{thoi_gian_bat_dau|ngay_gio}}</td>
+            <td class="giua"><b>{{ten_ghe}}</b></td>
+            <td>{{ten_loai}}</td>
+            <td class="phai">{{gia_ve|tien}}</td>
+            <td><span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></td>
+        </tr>
+        {{/cac_ve}}
+    </table></div>
+    {{/so_ve}}
+    {{#khong_ve_vi_huy}}<p class="rong">Đơn đã hủy nên vé đã được thu hồi.</p>{{/khong_ve_vi_huy}}
+    {{#khong_ve_khac}}<p class="rong">Đơn này không có vé.</p>{{/khong_ve_khac}}
+</div>
+
+<div class="khung">
+    <h3>Thanh toán</h3>
+    {{#co_thanh_toan}}
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Phương thức</th><th>Mã giao dịch</th><th>Thời gian</th><th class="phai">Số tiền</th><th>Trạng thái</th></tr>
+        {{#cac_thanh_toan}}
+        <tr>
+            <td>{{phuong_thuc}}</td>
+            <td>{{ma_giao_dich_cong}}</td>
+            <td>{{thoi_gian|ngay_gio}}</td>
+            <td class="phai">{{so_tien|tien}}</td>
+            <td>{{trang_thai|ten_tt}}</td>
+        </tr>
+        {{/cac_thanh_toan}}
+    </table></div>
+    {{/co_thanh_toan}}
+    {{^co_thanh_toan}}<p class="rong">Chưa có giao dịch thanh toán.</p>{{/co_thanh_toan}}
+</div>
+
+{{#co_the_huy}}
+<div class="khung">
+    <h3>Hủy đơn</h3>
+    <p style="margin-bottom:12px">Hủy đơn sẽ thu hồi toàn bộ vé (ghế được mở bán lại), đổi thanh toán sang "Đã hoàn tiền" và trả lại lượt dùng voucher. Điểm tích lũy và tổng chi tiêu của khách không bị thay đổi.</p>
+    <form method="POST" onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn này?')">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <input type="hidden" name="hanh_dong" value="huy">
+        <button type="submit" class="nut do">Hủy đơn #{{don.ma_don}}</button>
+    </form>
+</div>
+{{/co_the_huy}}

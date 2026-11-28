@@ -1,0 +1,41 @@
+<div class="khung">
+    <h3>{{#dang_sua}}Sửa thể loại #{{ma_dang_sua}}{{/dang_sua}}{{^dang_sua}}Thêm thể loại mới{{/dang_sua}}</h3>
+    {{#loi}}<div class="thong-bao loi">{{loi}}</div>{{/loi}}
+    <form method="POST" class="thanh-loc">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <input type="hidden" name="hanh_dong" value="{{hanh_dong}}">
+        <input type="hidden" name="id" value="{{ma_dang_sua}}">
+        <input type="text" name="ten_the_loai" value="{{gia_tri_o}}" placeholder="Tên thể loại (ví dụ: Hành động)" maxlength="50" required>
+        <button type="submit" class="nut chinh">{{#dang_sua}}Lưu thay đổi{{/dang_sua}}{{^dang_sua}}Thêm thể loại{{/dang_sua}}</button>
+        {{#dang_sua}}<a href="index.php?trang=the_loai" class="nut">Hủy sửa</a>{{/dang_sua}}
+    </form>
+</div>
+
+<div class="khung">
+    <form method="GET" class="thanh-loc">
+        <input type="hidden" name="trang" value="the_loai">
+        <input type="text" name="keyword" value="{{tu_khoa}}" placeholder="Tìm thể loại theo tên...">
+        <button type="submit" class="nut">Tìm kiếm</button>
+        {{#tu_khoa}}<a href="index.php?trang=the_loai" class="nut">Xóa lọc</a>{{/tu_khoa}}
+    </form>
+    <div class="bang-boc"><table class="bang">
+        <tr><th class="giua">STT</th><th>Tên thể loại</th><th class="giua">Số phim</th><th class="giua">Thao tác</th></tr>
+        {{#cac_the_loai}}
+        <tr>
+            <td class="giua">{{stt}}</td>
+            <td>{{ten_the_loai}}</td>
+            <td class="giua">{{so_phim}}</td>
+            <td class="giua">
+                <a href="index.php?trang=the_loai&amp;sua={{ma_the_loai}}" class="nut nho">Sửa</a>
+                <form method="POST" class="dong" onsubmit="return confirm('Bạn chắc chắn muốn xóa thể loại này?')">
+                    <input type="hidden" name="csrf" value="{{csrf}}">
+                    <input type="hidden" name="hanh_dong" value="xoa">
+                    <input type="hidden" name="id" value="{{ma_the_loai}}">
+                    <button type="submit" class="nut nho do">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/cac_the_loai}}
+        {{^cac_the_loai}}<tr><td colspan="4" class="rong">Không có thể loại nào.</td></tr>{{/cac_the_loai}}
+    </table></div>
+</div>

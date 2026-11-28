@@ -1,0 +1,44 @@
+<div class="khung">
+    <form method="GET" class="thanh-loc">
+        <input type="hidden" name="trang" value="phim">
+        <input type="text" name="keyword" value="{{tu_khoa}}" placeholder="Tìm phim theo tên...">
+        <select name="trang_thai">
+            <option value="">-- Mọi trạng thái --</option>
+            {{#cac_trang_thai}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_trang_thai}}
+        </select>
+        <select name="the_loai">
+            <option value="0">-- Mọi thể loại --</option>
+            {{#cac_the_loai}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_the_loai}}
+        </select>
+        <button type="submit" class="nut">Tìm kiếm</button>
+        {{#co_loc}}<a href="index.php?trang=phim" class="nut">Xóa lọc</a>{{/co_loc}}
+        <a href="index.php?trang=form_phim" class="nut chinh" style="margin-left:auto">+ Thêm phim</a>
+    </form>
+    <p style="margin-bottom:10px">Tìm thấy <b>{{tong}}</b> phim</p>
+
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Poster</th><th>Tên phim</th><th>Thể loại</th><th class="giua">Thời lượng</th><th class="giua">Độ tuổi</th><th>Khởi chiếu</th><th>Trạng thái</th><th class="giua">Thao tác</th></tr>
+        {{#cac_phim}}
+        <tr>
+            <td>{{#poster}}<img class="anh-nho" src="{{poster|anh_quan_tri}}" alt="">{{/poster}}{{^poster}}<div class="anh-nho giua">🎬</div>{{/poster}}</td>
+            <td><b>{{ten_phim}}</b></td>
+            <td>{{the_loai}}</td>
+            <td class="giua">{{thoi_luong}} phút</td>
+            <td class="giua">{{do_tuoi}}</td>
+            <td>{{ngay_khoi_chieu|ngay}}</td>
+            <td><span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></td>
+            <td class="giua">
+                <a href="index.php?trang=form_phim&amp;id={{ma_phim}}" class="nut nho">Sửa</a>
+                <form method="POST" class="dong" onsubmit="return confirm('Bạn chắc chắn muốn xóa phim này?')">
+                    <input type="hidden" name="csrf" value="{{csrf}}">
+                    <input type="hidden" name="hanh_dong" value="xoa">
+                    <input type="hidden" name="id" value="{{ma_phim}}">
+                    <button type="submit" class="nut nho do">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/cac_phim}}
+        {{^cac_phim}}<tr><td colspan="8" class="rong">Không tìm thấy phim nào.</td></tr>{{/cac_phim}}
+    </table></div>
+    {{> chung/phan_trang}}
+</div>

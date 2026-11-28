@@ -1,0 +1,166 @@
+
+:root {
+    --bg-pink-cream: #FFF5F7;    /* Hồng kem nhạt cho nền trang */
+    --primary-pink: #F48FB1;     /* Hồng kem chủ đạo */
+    --dark-pink: #D81B60;        /* Hồng đậm cho Logo và Nút nhấn */
+    --hover-pink: #C2185B;       /* Màu Hồng khi rê chuột */
+    --accent-cream: #FCE4EC;     /* Hồng kem phụ cho thanh sub-nav */
+    --text-color: #4A4A4A;       /* Màu chữ chính */
+    --white: #FFFFFF;            /* Trắng thuần */
+    --shadow: 0 4px 12px rgba(216, 27, 96, 0.08); /* Đổ bóng mềm mại */
+}
+
+/* Reset CSS cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-pink-cream);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.header-container {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.main-navbar {
+    background-color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 5%;
+    border-bottom: 2px solid var(--accent-cream);
+}
+
+/* Logo Thương hiệu URA nổi bật góc trái */
+.brand-logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--dark-pink);
+    text-decoration: none;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.brand-logo span {
+    color: var(--primary-pink);
+    font-size: 20px;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+/* Menu liên kết điều hướng */
+.main-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.main-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.main-menu a:hover {
+    color: var(--dark-pink);
+}
+
+/* Nút Đăng ký / Đăng nhập */
+.btn-auth {
+    background-color: var(--dark-pink);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(216, 27, 96, 0.3);
+}
+
+.btn-auth:hover {
+    background-color: var(--hover-pink);
+    transform: translateY(-2px);
+}
+
+
+.sub-navbar {
+    background-color: var(--accent-cream);
+    display: flex;
+    justify-content: center; /* Đặt thanh tìm kiếm ở giữa */
+    align-items: center;
+    padding: 8px 0;
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 450px; /* Độ rộng ô tìm kiếm */
+    background: var(--white);
+    border-radius: 25px;
+    padding: 3px;
+    border: 1px solid var(--primary-pink);
+}
+
+.search-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.search-form button {
+    background-color: var(--primary-pink);
+    color: var(--white);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: var(--dark-pink);
+}
+
+
+.main-content {
+    flex: 1;
+    padding: 40px 5%;
+}
+
+.content-placeholder {
+    background-color: var(--white);
+    padding: 60px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px dashed var(--primary-pink);
+}
+
+.footer-container {
+    background-color: var(--white);
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    color: var(--text-color);
+    border-top: 1px solid var(--accent-cream);
+    margin-top: auto;
+}
+

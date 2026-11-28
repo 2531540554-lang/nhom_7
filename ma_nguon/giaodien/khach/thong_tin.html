@@ -1,0 +1,73 @@
+<main class="main-content">
+    <h2 class="muc">Thông tin khách hàng</h2>
+    {{#loi}}<p class="dv-loi">{{loi}}</p>{{/loi}}
+    {{#ok_luu}}<p class="dv-ok">Đã lưu thông tin.</p>{{/ok_luu}}
+    {{#ok_anh}}<p class="dv-ok">Đã đổi ảnh đại diện.</p>{{/ok_anh}}
+
+    <div class="tt-hang">
+        <div class="tt-anh-cot">
+            {{#kh.anh_dai_dien}}<img class="tt-anh" src="{{kh.anh_dai_dien}}" alt="">{{/kh.anh_dai_dien}}
+            {{^kh.anh_dai_dien}}<div class="tt-anh">{{chu_cai_dau}}</div>{{/kh.anh_dai_dien}}
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf" value="{{csrf}}">
+                <input type="hidden" name="hanh_dong" value="anh">
+                <label class="nut" style="cursor:pointer;">Thay đổi
+                    <input type="file" name="anh" accept="image/*" style="display:none;" onchange="this.form.submit()"></label>
+            </form>
+        </div>
+        <form method="POST" class="tt-form">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <input type="hidden" name="hanh_dong" value="luu">
+            <div class="form-group"><label>Tên</label><input type="text" name="ho_ten" value="{{kh.ho_ten}}" maxlength="100" required></div>
+            <div class="form-group"><label>Email / Số điện thoại</label>
+                <input type="text" value="{{kh.email}} / {{kh.so_dien_thoai}}" disabled></div>
+            <div class="form-group"><label>Ngày sinh</label><input type="date" name="ngay_sinh" value="{{kh.ngay_sinh}}"></div>
+            <div class="form-group"><label>Khu vực</label><input type="text" name="khu_vuc" value="{{kh.khu_vuc}}" maxlength="50" placeholder="Ví dụ: TP.HCM"></div>
+            <div class="form-group"><label>Mã số thành viên</label><input type="text" value="{{ma_thanh_vien}}" disabled>
+                <small>Được cấp khi đăng ký hoàn tất</small></div>
+            <button type="submit" class="btn-submit" style="width:auto; padding:10px 30px;">Lưu thay đổi</button>
+        </form>
+    </div>
+
+<div class="card-level" style="background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px;">
+    <div class="info-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee;">
+        <span class="info-label">Cấp độ thẻ:</span>
+        <span class="info-value"><b>{{kh.ten_hang|chu_hoa}}</b></span>
+    </div>
+    <div class="info-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee;">
+        <span class="info-label">Tổng chi tiêu:</span>
+        <span class="info-value"><b>{{kh.tong_chi_tieu|tien}}</b></span>
+    </div>
+    <div class="info-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee;">
+        <span class="info-label">Điểm tích lũy:</span>
+        <span class="info-value"><b>{{kh.diem_tich_luy}} P</b></span>
+    </div>
+    <div class="info-row" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #eee;">
+        <span class="info-label">Voucher / Quà:</span>
+        <span class="info-value"><b>{{so_voucher}}</b> Voucher / <b>0</b> Quà</span>
+    </div>
+    {{#hang_tiep}}
+    <div class="upgrade-notice" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #ddd; color: #d9534f; font-weight: 500;">
+        <small>💡 Còn {{con_thieu|tien}} nữa để lên hạng {{ten_hang}}</small>
+    </div>
+    {{/hang_tiep}}
+</div>
+
+<div class="stats-group" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+    <a href="index.php?trang=ve_cua_toi" class="stat-item" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 15px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="stat-icon" style="font-size: 24px; margin-bottom: 5px;">🎟️</div>
+        <div class="stat-number" style="font-size: 20px; font-weight: bold; color: #333;">{{so_ve}}</div>
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-top: 2px;">Vé đã mua</div>
+    </a>
+    <a href="index.php?trang=ve_cua_toi" class="stat-item" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 15px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="stat-icon" style="font-size: 24px; margin-bottom: 5px;">👁️</div>
+        <div class="stat-number" style="font-size: 20px; font-weight: bold; color: #333;">{{da_xem}}</div>
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-top: 2px;">Phim đã xem</div>
+    </a>
+    <div class="stat-item" style="background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 15px; text-align: center; text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="stat-icon" style="font-size: 24px; margin-bottom: 5px;">⭐</div>
+        <div class="stat-number" style="font-size: 20px; font-weight: bold; color: #333;">{{so_danh_gia}}</div>
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-top: 2px;">Đánh giá</div>
+    </div>
+</div>
+</main>

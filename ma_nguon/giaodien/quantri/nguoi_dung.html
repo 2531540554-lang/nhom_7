@@ -1,0 +1,41 @@
+<div class="khung">
+    <form method="GET" class="thanh-loc">
+        <input type="hidden" name="trang" value="nguoi_dung">
+        <input type="text" name="keyword" value="{{tu_khoa}}" placeholder="Tìm theo họ tên, email, số điện thoại...">
+        <select name="hang">
+            <option value="0">-- Mọi hạng thành viên --</option>
+            {{#cac_hang}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_hang}}
+        </select>
+        <button type="submit" class="nut">Tìm kiếm</button>
+        {{#co_loc}}<a href="index.php?trang=nguoi_dung" class="nut">Xóa lọc</a>{{/co_loc}}
+    </form>
+    <p style="margin-bottom:10px">Tìm thấy <b>{{tong}}</b> khách hàng</p>
+
+    <div class="bang-boc"><table class="bang">
+        <tr><th class="giua">Mã</th><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th>Khu vực</th><th>Hạng</th><th class="giua">Điểm</th><th class="phai">Tổng chi tiêu</th><th class="giua">Số đơn</th><th class="giua">Thao tác</th></tr>
+        {{#cac_khach}}
+        <tr>
+            <td class="giua">{{ma_khach_hang}}</td>
+            <td><b>{{ho_ten}}</b></td>
+            <td>{{email}}</td>
+            <td>{{so_dien_thoai}}</td>
+            <td>{{khu_vuc}}</td>
+            <td>{{ten_hang}}</td>
+            <td class="giua">{{diem_tich_luy}}</td>
+            <td class="phai">{{tong_chi_tieu|tien}}</td>
+            <td class="giua">{{so_don}}</td>
+            <td class="giua">
+                <a href="index.php?trang=sua_nguoi_dung&amp;id={{ma_khach_hang}}" class="nut nho">Sửa</a>
+                <form method="POST" class="dong" onsubmit="return confirm('Bạn chắc chắn muốn xóa khách hàng này?')">
+                    <input type="hidden" name="csrf" value="{{csrf}}">
+                    <input type="hidden" name="hanh_dong" value="xoa">
+                    <input type="hidden" name="id" value="{{ma_khach_hang}}">
+                    <button type="submit" class="nut nho do">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/cac_khach}}
+        {{^cac_khach}}<tr><td colspan="10" class="rong">Không tìm thấy khách hàng nào.</td></tr>{{/cac_khach}}
+    </table></div>
+    {{> chung/phan_trang}}
+</div>

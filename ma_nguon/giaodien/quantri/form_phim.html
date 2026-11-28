@@ -1,0 +1,73 @@
+<div class="khung">
+    {{#loi}}<div class="thong-bao loi">{{loi}}</div>{{/loi}}
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <div class="form-luoi">
+            <div class="o-nhap het">
+                <label>Tên phim (*)</label>
+                <input type="text" name="ten_phim" value="{{f.ten_phim}}" maxlength="200" required>
+            </div>
+            <div class="o-nhap">
+                <label>Thời lượng - phút (*)</label>
+                <input type="number" name="thoi_luong" value="{{f.thoi_luong}}" min="1" max="500" required>
+            </div>
+            <div class="o-nhap">
+                <label>Ngày khởi chiếu (*)</label>
+                <input type="date" name="ngay_khoi_chieu" value="{{f.ngay_khoi_chieu}}" required>
+            </div>
+            <div class="o-nhap">
+                <label>Độ tuổi (*)</label>
+                <select name="do_tuoi">
+                    {{#cac_do_tuoi}}<option {{chon}}>{{ten}}</option>{{/cac_do_tuoi}}
+                </select>
+            </div>
+            <div class="o-nhap">
+                <label>Trạng thái (*)</label>
+                <select name="trang_thai">
+                    {{#cac_trang_thai}}<option value="{{ma}}" {{chon}}>{{ten}}</option>{{/cac_trang_thai}}
+                </select>
+            </div>
+            <div class="o-nhap het">
+                <label>Thể loại (*) - chọn một hoặc nhiều</label>
+                <div class="chon-nhieu">
+                    {{#cac_the_loai}}
+                        <label><input type="checkbox" name="the_loai[]" value="{{ma}}" {{chon}}> {{ten}}</label>
+                    {{/cac_the_loai}}
+                </div>
+            </div>
+            <div class="o-nhap">
+                <label>Đạo diễn</label>
+                <input type="text" name="dao_dien" value="{{f.dao_dien}}" maxlength="100">
+            </div>
+            <div class="o-nhap">
+                <label>Diễn viên</label>
+                <input type="text" name="dien_vien" value="{{f.dien_vien}}" maxlength="500">
+            </div>
+            <div class="o-nhap">
+                <label>Ngôn ngữ</label>
+                <input type="text" name="ngon_ngu" value="{{f.ngon_ngu}}" maxlength="50" placeholder="Ví dụ: Tiếng Việt">
+            </div>
+            <div class="o-nhap">
+                <label>Quốc gia</label>
+                <input type="text" name="quoc_gia" value="{{f.quoc_gia}}" maxlength="50" placeholder="Ví dụ: Việt Nam">
+            </div>
+            <div class="o-nhap het">
+                <label>Mô tả</label>
+                <textarea name="mo_ta">{{f.mo_ta}}</textarea>
+            </div>
+            <div class="o-nhap het">
+                <label>Link trailer </label>
+                <input type="text" name="trailer" value="{{f.trailer}}" placeholder=" ">
+            </div>
+            <div class="o-nhap">
+                <label>Poster - chọn ảnh từ máy</label>
+                <input type="file" name="poster_file" accept="image/*">
+                <small>jpg, png, webp, gif - tối đa 3MB. Không chọn ảnh thì giữ poster hiện tại.</small>
+            </div>
+        </div>
+        <div class="hang-nut">
+            <button type="submit" class="nut chinh">{{#ma_phim}}Lưu thay đổi{{/ma_phim}}{{^ma_phim}}Thêm phim{{/ma_phim}}</button>
+            <a href="index.php?trang=phim" class="nut">Quay lại danh sách</a>
+        </div>
+    </form>
+</div>

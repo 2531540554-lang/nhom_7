@@ -1,0 +1,56 @@
+<div class="khung">
+    <form method="POST" class="thanh-loc">
+        <input type="hidden" name="csrf" value="{{csrf}}">
+        <input type="hidden" name="hanh_dong" value="kiem_tra">
+        <input type="text" name="ma_ve" value="{{ma_nhap}}" placeholder="Nhập hoặc quét mã vé (mã QR / số vé)" style="min-width:380px" autofocus>
+        <button type="submit" class="nut chinh">Kiểm tra vé</button>
+    </form>
+</div>
+
+{{#loi}}<div class="ket-qua-soat khong">❌ {{loi}}</div>{{/loi}}
+
+{{#ve}}
+    <div class="ket-qua-soat {{#hop_le}}hop-le{{/hop_le}}{{^hop_le}}khong{{/hop_le}}">
+        {{#hop_le}}✅ Vé hợp lệ - có thể cho khách vào{{/hop_le}}
+        {{#da_dung}}❌ Vé ĐÃ SỬ DỤNG lúc {{thoi_gian_soat|ngay_gio}} (nhân viên soát: {{ten_nv_soat}}){{/da_dung}}
+        {{#sai_gio}}❌ Chưa tới giờ vào (mở soát trước giờ chiếu 60 phút) hoặc suất chiếu đã kết thúc{{/sai_gio}}
+    </div>
+    <div class="khung">
+        <h3>Thông tin vé #{{ma_ve}} <span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></h3>
+        <dl class="cap-thong-tin">
+            <dt>Phim</dt><dd><b>{{ten_phim}}</b> ({{do_tuoi}})</dd>
+            <dt>Rạp / phòng</dt><dd>{{ten_rap}} - {{ten_phong}}</dd>
+            <dt>Giờ chiếu</dt><dd>{{thoi_gian_bat_dau|ngay_gio}}</dd>
+            <dt>Ghế</dt><dd><b style="font-size:20px">{{ten_ghe}}</b> ({{ten_loai}})</dd>
+            <dt>Mã vé</dt><dd style="font-family:monospace;word-break:break-all">{{ma_qr}}</dd>
+        </dl>
+        {{#hop_le}}
+        <form method="POST" class="hang-nut">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <input type="hidden" name="hanh_dong" value="xac_nhan">
+            <input type="hidden" name="ma_ve" value="{{ma_nhap}}">
+            <button type="submit" class="nut chinh">✅ Xác nhận cho vào</button>
+        </form>
+        {{/hop_le}}
+    </div>
+{{/ve}}
+
+<div class="khung">
+    <h3>Vé vừa soát gần đây</h3>
+    {{#co_soat}}
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Thời gian soát</th><th>Vé</th><th>Phim</th><th>Giờ chiếu</th><th>Phòng</th><th class="giua">Ghế</th></tr>
+        {{#cac_soat}}
+        <tr>
+            <td>{{thoi_gian_soat|ngay_gio}}</td>
+            <td>#{{ma_ve}}</td>
+            <td>{{ten_phim}}</td>
+            <td>{{thoi_gian_bat_dau|ngay_gio}}</td>
+            <td>{{ten_phong}}</td>
+            <td class="giua"><b>{{ten_ghe}}</b></td>
+        </tr>
+        {{/cac_soat}}
+    </table></div>
+    {{/co_soat}}
+    {{^co_soat}}<p class="rong">Bạn chưa soát vé nào.</p>{{/co_soat}}
+</div>

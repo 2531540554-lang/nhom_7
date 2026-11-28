@@ -1,0 +1,65 @@
+<div class="luoi-thong-ke">
+    <div class="the-tk"><small>🎬 Phim</small><b>{{phim.tong}}</b><span>{{phim.dang}} đang chiếu · {{phim.sap}} sắp chiếu</span></div>
+    <div class="the-tk"><small>🏷️ Thể loại</small><b>{{so_the_loai}}</b><span>thể loại phim</span></div>
+    <div class="the-tk"><small>👥 Khách hàng</small><b>{{so_khach}}</b><span>tài khoản đã đăng ký</span></div>
+    <div class="the-tk"><small>🧾 Đơn hàng</small><b>{{don.tong}}</b><span>{{don.da_tt}} đơn đã thanh toán</span></div>
+    <div class="the-tk"><small>🎟️ Vé đã bán</small><b>{{so_ve}}</b><span>vé còn hiệu lực</span></div>
+    <div class="the-tk"><small>💰 Doanh thu</small><b>{{don.doanh_thu|tien}}</b><span>hôm nay: {{don.doanh_thu_nay|tien}}</span></div>
+</div>
+
+<div class="hai-cot">
+    <div class="khung">
+        <h3>Đơn đặt vé mới nhất</h3>
+        {{#co_don_moi}}
+        <div class="bang-boc"><table class="bang">
+            <tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th class="phai">Thanh toán</th><th>Trạng thái</th></tr>
+            {{#don_moi}}
+            <tr>
+                <td><a href="index.php?trang=chi_tiet_don&amp;id={{ma_don}}">#{{ma_don}}</a></td>
+                <td>{{ho_ten}}</td>
+                <td>{{ngay_dat|ngay_gio}}</td>
+                <td class="phai">{{tong_thanh_toan|tien}}</td>
+                <td><span class="badge {{trang_thai|mau_tt}}">{{trang_thai|ten_tt}}</span></td>
+            </tr>
+            {{/don_moi}}
+        </table></div>
+        {{/co_don_moi}}
+        {{^co_don_moi}}<p class="rong">Chưa có đơn đặt vé nào.</p>{{/co_don_moi}}
+        <p style="margin-top:10px"><a href="index.php?trang=don_hang">Xem tất cả đơn hàng →</a></p>
+    </div>
+
+    <div class="khung">
+        <h3>Phim bán chạy nhất</h3>
+        {{#co_phim_hot}}
+        <div class="bang-boc"><table class="bang">
+            <tr><th>Phim</th><th class="giua">Số vé</th><th class="phai">Doanh thu</th></tr>
+            {{#phim_hot}}
+            <tr>
+                <td>{{ten_phim}}</td>
+                <td class="giua">{{so_ve}}</td>
+                <td class="phai">{{doanh_thu|tien}}</td>
+            </tr>
+            {{/phim_hot}}
+        </table></div>
+        {{/co_phim_hot}}
+        {{^co_phim_hot}}<p class="rong">Chưa bán được vé nào.</p>{{/co_phim_hot}}
+    </div>
+
+    <div class="khung">
+        <h3>Khách hàng mới đăng ký</h3>
+        {{#co_khach_moi}}
+        <div class="bang-boc"><table class="bang">
+            <tr><th>Họ tên</th><th>Email</th><th>Khu vực</th></tr>
+            {{#khach_moi}}
+            <tr>
+                <td><a href="index.php?trang=sua_nguoi_dung&amp;id={{ma_khach_hang}}">{{ho_ten}}</a></td>
+                <td>{{email}}</td>
+                <td>{{khu_vuc}}</td>
+            </tr>
+            {{/khach_moi}}
+        </table></div>
+        {{/co_khach_moi}}
+        {{^co_khach_moi}}<p class="rong">Chưa có khách hàng nào.</p>{{/co_khach_moi}}
+        <p style="margin-top:10px"><a href="index.php?trang=nguoi_dung">Xem tất cả người dùng →</a></p>
+    </div>
+</div>

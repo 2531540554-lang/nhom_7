@@ -1,0 +1,13 @@
+<main class="main-content">
+    <h2 class="muc">Danh mục thể loại phim</h2>
+    <div class="luoi-phim">
+        <a class="the-loai" href="index.php?trang=phim_theo_loai">
+            <h3>Tất cả</h3><small>Xem toàn bộ phim</small>
+        </a>
+        {{#cac_the_loai}}
+            <a class="the-loai" href="index.php?trang=phim_theo_loai&amp;the_loai={{ma_the_loai}}">
+                <h3>{{ten_the_loai}}</h3><small>{{so_phim}} phim</small>
+            </a>
+        {{/cac_the_loai}}
+    </div>
+</main>

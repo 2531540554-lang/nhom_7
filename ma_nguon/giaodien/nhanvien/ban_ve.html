@@ -1,0 +1,28 @@
+<div class="khung">
+    <form method="GET" class="thanh-loc">
+        <input type="hidden" name="trang" value="ban_ve">
+        Ngày chiếu <input type="date" name="ngay" value="{{ngay_chon}}">
+        <input type="text" name="keyword" value="{{tu_khoa}}" placeholder="Tìm theo tên phim...">
+        <button type="submit" class="nut">Xem suất chiếu</button>
+        <a href="index.php?trang=ban_ve" class="nut">Hôm nay</a>
+    </form>
+    <p style="margin-bottom:10px">Ngày <b>{{ngay_chu}}</b>: có <b>{{so_suat}}</b> suất chiếu</p>
+    <div class="bang-boc"><table class="bang">
+        <tr><th>Giờ chiếu</th><th>Phim</th><th>Rạp / phòng</th><th class="phai">Giá cơ bản</th><th class="giua">Còn trống</th><th class="giua">Thao tác</th></tr>
+        {{#cac_suat}}
+        <tr>
+            <td><b>{{thoi_gian_bat_dau|gio}}</b></td>
+            <td>{{ten_phim}} <small>({{do_tuoi}} · {{thoi_luong}} phút)</small></td>
+            <td>{{ten_rap}} - {{ten_phong}} <small>({{loai_phong}})</small></td>
+            <td class="phai">{{gia_co_ban|tien}}</td>
+            <td class="giua">{{con_trong}} / {{tong_ghe}}</td>
+            <td class="giua">
+                {{#da_chieu}}<span class="badge xam">Đã chiếu</span>{{/da_chieu}}
+                {{#het_ve}}<span class="badge do">Hết vé</span>{{/het_ve}}
+                {{#con_ve}}<a href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}" class="nut nho chinh">Chọn ghế</a>{{/con_ve}}
+            </td>
+        </tr>
+        {{/cac_suat}}
+        {{^cac_suat}}<tr><td colspan="6" class="rong">Không có suất chiếu nào.</td></tr>{{/cac_suat}}
+    </table></div>
+</div>

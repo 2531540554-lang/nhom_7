@@ -1,0 +1,25 @@
+<main class="main-content">
+    <h2 class="muc">Vé của tôi</h2>
+    {{#dat_xong}}<p class="dv-ok">Thanh toán thành công! Vé điện tử của bạn nằm bên dưới.</p>{{/dat_xong}}
+
+    {{#don}}
+        <div class="dv-khung">
+            <b>Đơn #{{ma_don}}</b> — {{ngay_dat|ngay_gio}} — {{trang_thai|ten_tt}}
+            <p>Đã thanh toán: <b>{{tong_thanh_toan|tien}}</b></p>
+        </div>
+        {{#cac_ve}}
+            <div class="rap-box">
+                <h3>{{ten_phim}} <small>({{do_tuoi}})</small></h3>
+                <small>{{ten_rap}} - {{ten_phong}} | {{thoi_gian_bat_dau|ngay_gio}}</small>
+                <p>💺 Ghế <b>{{ten_ghe}}</b> ({{ten_loai}}) — {{gia_ve|tien}} — {{trang_thai|ten_tt}}</p>
+                <p style="font-family:monospace; word-break:break-all;">Mã vé: {{ma_qr}}</p>
+            </div>
+        {{/cac_ve}}
+    {{/don}}
+
+    <h3 class="muc">Các đơn gần đây</h3>
+    {{#cac_don}}
+        <p><a href="index.php?trang=ve_cua_toi&amp;don={{ma_don}}">Đơn #{{ma_don}}</a> — {{ngay_dat|ngay_gio}} — {{tong_thanh_toan|tien}} — {{trang_thai|ten_tt}}</p>
+    {{/cac_don}}
+    {{^cac_don}}<p>Bạn chưa đặt vé nào. <a href="index.php">Chọn phim ngay</a></p>{{/cac_don}}
+</main>

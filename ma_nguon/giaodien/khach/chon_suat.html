@@ -1,0 +1,13 @@
+<main class="main-content">
+    <h2 class="muc">Chọn suất chiếu: {{phim.ten_phim}}</h2>
+    {{#cac_rap}}
+        <div class="rap-box"><h3>{{ten_rap}}</h3><small>{{dia_chi}}</small>
+            <div>
+            {{#suat}}
+                <a class="nut" href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}">
+                    {{thoi_gian_bat_dau|ngay_gio}} - {{ten_phong}} ({{loai_phong}}) - từ {{gia_co_ban|tien}}</a>
+            {{/suat}}
+            </div></div>
+    {{/cac_rap}}
+    {{^cac_rap}}<p>Hiện chưa có suất chiếu nào.</p>{{/cac_rap}}
+</main>

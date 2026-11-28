@@ -1,0 +1,40 @@
+<main class="main-content">
+    <h2 class="muc">Giỏ vé của bạn</h2>
+    <!-- Mỗi suất chiếu một khung, mỗi ghế một dòng kèm nút xóa -->
+    {{#gio}}
+        <div class="rap-box">
+            <h3>{{ten_phim}}</h3>
+            <small>{{ten_rap}} - {{ten_phong}} | {{thoi_gian_bat_dau|ngay_gio}}</small>
+            <table class="bang">
+                <tr><th>Ghế</th><th>Loại</th><th>Giá</th><th></th></tr>
+                {{#ghe}}
+                    <tr><td>{{ten_ghe}}</td><td>{{ten_loai}}</td><td>{{gia_ve|tien}}</td>
+                        <td>
+                            <form method="POST" style="margin:0;">
+                                <input type="hidden" name="csrf" value="{{csrf}}">
+                                <input type="hidden" name="hanh_dong" value="xoa">
+                                <input type="hidden" name="suat" value="{{ma_suat_chieu}}">
+                                <input type="hidden" name="ghe" value="{{ma_ghe}}">
+                                <button type="submit" class="nut">Xóa</button>
+                            </form>
+                        </td></tr>
+                {{/ghe}}
+            </table>
+            <a href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}">+ Chọn thêm ghế</a>
+        </div>
+    {{/gio}}
+    {{#co_ve}}
+        <h3>Tổng tiền: <span style="color:#43A047;">{{tong|tien}}</span></h3>
+        <form method="POST" style="display:inline;">
+            <input type="hidden" name="csrf" value="{{csrf}}">
+            <input type="hidden" name="hanh_dong" value="xoa_het">
+            <button type="submit" class="nut">Xóa hết</button>
+        </form>
+        <a class="nut" href="index.php">Chọn thêm phim</a>
+        {{#da_dang_nhap}}<a class="nut chinh" href="index.php?trang=dat_ve">Đặt vé</a>{{/da_dang_nhap}}
+        {{^da_dang_nhap}}<a class="nut chinh" href="index.php?trang=dang_nhap&amp;quay_lai=gio_hang">Đăng nhập để đặt vé</a>{{/da_dang_nhap}}
+    {{/co_ve}}
+    {{^co_ve}}
+        <p>Giỏ vé đang trống. <a href="index.php">Chọn phim ngay</a></p>
+    {{/co_ve}}
+</main>
