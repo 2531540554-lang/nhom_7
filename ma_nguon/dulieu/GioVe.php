@@ -54,14 +54,11 @@ class GioVe
         return $so_ve;
     }
 
-    // Các ghế đang có trong giỏ của một suất chiếu
     public function layGheCuaSuat(int $ma_suat): array
     {
         return $this->phien->lay(self::KHOA_GIO, [])[$ma_suat] ?? [];
     }
 
-    // Chi tiết giỏ vé để hiển thị: mỗi suất chiếu một nhóm.
-    // Nhóm gồm thông tin phim / suất (lấy từ ghế đầu tiên) và danh sách 'ghe' [ma_ghe, ten_ghe, ten_loai, gia_ve]
     public function chiTiet(): array
     {
         $gio = [];
@@ -80,7 +77,6 @@ class GioVe
         return $gio;
     }
 
-    // Tổng tiền của giỏ (kết quả của chiTiet())
     public static function tongTien(array $gio): int
     {
         $tong = 0;
@@ -91,8 +87,6 @@ class GioVe
         }
         return $tong;
     }
-
-    // ===== Voucher đang áp dụng cho giỏ =====
 
     public function layMaVoucher(): string
     {
@@ -109,7 +103,6 @@ class GioVe
         $this->phien->xoa(self::KHOA_VOUCHER);
     }
 
-    // Gọi sau khi thanh toán xong
     public function hoanTat(): void
     {
         $this->phien->xoa(self::KHOA_GIO, self::KHOA_VOUCHER);

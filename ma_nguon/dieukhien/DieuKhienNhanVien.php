@@ -1,6 +1,5 @@
 <?php
 
-// Toàn bộ các trang của nhân viên bán vé (thư mục nhanvien/). ?trang=soat_ve chạy hàm soatVe(), dùng file giaodien/nhanvien/soat_ve.html
 class DieuKhienNhanVien extends DieuKhien
 {
     protected string $khu = 'nhanvien';
@@ -8,14 +7,12 @@ class DieuKhienNhanVien extends DieuKhien
     protected array $cac_trang = ['dang_nhap', 'dang_xuat', 'trang_chu', 'ban_ve', 'chon_ghe', 'don_ban', 'in_ve', 'soat_ve'];
 
     private const PHUONG_THUC = ['TIEN_MAT' => 'Tiền mặt', 'THE' => 'Thẻ ngân hàng (POS)', 'CHUYEN_KHOAN' => 'Chuyển khoản / QR'];
-    private const TOI_DA_GHE = 10;     // mỗi đơn bán tại quầy tối đa 10 ghế
+    private const TOI_DA_GHE = 10;
 
-    // Mỗi trang thuộc mục menu nào (để tô sáng mục đang xem)
     private const MUC_MENU = ['trang_chu' => 'trang_chu', 'ban_ve' => 'ban_ve', 'chon_ghe' => 'ban_ve',
                               'don_ban' => 'don_ban', 'in_ve' => 'don_ban', 'soat_ve' => 'soat_ve'];
     private const MENU = ['trang_chu' => '🏠 Trang chủ', 'ban_ve' => '🎟️ Bán vé', 'don_ban' => '🧾 Đơn đã bán', 'soat_ve' => '✅ Soát vé'];
 
-    // Chưa đăng nhập nhân viên thì chỉ được vào trang đăng nhập
     protected function truocKhiChay(string $trang): void
     {
         if ($trang !== 'dang_nhap' && !$this->phien->co('nhan_vien')) {
@@ -28,7 +25,6 @@ class DieuKhienNhanVien extends DieuKhien
         return (int)$this->phien->lay('nhan_vien')['id'];
     }
 
-    // Rạp mà nhân viên làm việc (0 = không giới hạn rạp)
     private function maRap(): int
     {
         return (int)($this->phien->lay('nhan_vien')['ma_rap'] ?? 0);
@@ -45,7 +41,6 @@ class DieuKhienNhanVien extends DieuKhien
         return $du_lieu;
     }
 
-    // Thêm danh sách menu (mục đang xem được tô sáng) vào mọi trang
     protected function hienThi(string $trang, array $du_lieu = []): void
     {
         $cac_muc = [];
@@ -54,8 +49,6 @@ class DieuKhienNhanVien extends DieuKhien
         }
         parent::hienThi($trang, $du_lieu + ['menu' => $cac_muc]);
     }
-
-    // ===== Đăng nhập / đăng xuất =====
 
     public function dangNhap(): void
     {
@@ -69,7 +62,6 @@ class DieuKhienNhanVien extends DieuKhien
                 $loi = 'Bạn nhập sai quá nhiều lần, vui lòng thử lại sau 5 phút';
             } else {
                 $nv = (new NhanVien())->timTheoTenDangNhap($this->post('ten_dang_nhap'));
-                // Báo lỗi chung để không lộ tài khoản nào tồn tại
                 if (!$nv || !password_verify($this->postNguyen('mat_khau'), $nv['mat_khau_ma_hoa']) || $nv['vai_tro'] !== 'BAN_VE') {
                     $this->ghiNhanDangNhapSai();
                     $loi = 'Sai tên đăng nhập / mật khẩu, hoặc tài khoản không phải nhân viên bán vé';
@@ -90,8 +82,6 @@ class DieuKhienNhanVien extends DieuKhien
         $this->chuyenDen('dang_nhap');
     }
 
-    // ===== Trang chủ =====
-
     public function trangChu(): void
     {
         $ve = new Ve();
@@ -106,13 +96,10 @@ class DieuKhienNhanVien extends DieuKhien
             'hom_nay'       => date('d/m/Y'),
             'co_suat'       => (bool)$cac_suat,
             'cac_suat'      => $cac_suat,
-            'hien_ten_rap'  => $this->maRap() === 0,      // nhân viên không gắn rạp thì hiện thêm tên rạp ở mỗi suất
+            'hien_ten_rap'  => $this->maRap() === 0,
         ]);
     }
 
-    // ===== Bán vé tại quầy =====
-
-    // Bước 1: chọn suất chiếu
     public function banVe(): void
     {
         $ngay_chon = $this->laNgay($this->get('ngay')) ? $this->get('ngay') : date('Y-m-d');
@@ -129,7 +116,6 @@ class DieuKhienNhanVien extends DieuKhien
         ]);
     }
 
-    // Bước 2: chọn ghế và thu tiền
     public function chonGhe(): void
     {
         $ma_suat = $this->getSo('suat');
@@ -177,7 +163,6 @@ class DieuKhienNhanVien extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi đầu tiên gặp phải, hoặc chuỗi rỗng
     private function kiemTraBanVe(array $ds_ghe, string $sdt, string $phuong_thuc, string $tien_dua): string
     {
         if (!$ds_ghe) {
@@ -198,7 +183,6 @@ class DieuKhienNhanVien extends DieuKhien
         return '';
     }
 
-    // Tạo đơn + vé + thanh toán. Thành công thì chuyển sang trang in vé, thất bại trả về câu báo lỗi
     private function thuTien(int $ma_suat, array $ds_ghe, string $sdt, string $ma_code, string $phuong_thuc, string $tien_dua): string
     {
         try {
@@ -208,23 +192,20 @@ class DieuKhienNhanVien extends DieuKhien
             error_log($e->getMessage());
             return 'Không xuất được vé: có ghế vừa được người khác mua. Hãy chọn lại ghế.';
         } catch (Exception $e) {
-            return $e->getMessage();           // lỗi nghiệp vụ: câu báo lỗi đã viết sẵn
+            return $e->getMessage();
         }
         return '';
     }
 
-    // ===== Đơn đã bán =====
-
     public function donBan(): void
     {
         $model = new DonHang();
-        // Lần đầu vào trang (chưa bấm tìm kiếm) thì mặc định lọc theo hôm nay
         $da_loc = $this->get('loc') !== '';
         $tu_ngay = $da_loc ? $this->get('tu_ngay') : date('Y-m-d');
         $den_ngay = $da_loc ? $this->get('den_ngay') : date('Y-m-d');
         $tu_ngay = $this->laNgay($tu_ngay) ? $tu_ngay : '';
         $den_ngay = $this->laNgay($den_ngay) ? $den_ngay : '';
-        $pham_vi = $this->get('pham_vi') === 'rap' ? 'rap' : 'toi';      // toi = đơn do mình bán, rap = mọi đơn có vé tại rạp mình
+        $pham_vi = $this->get('pham_vi') === 'rap' ? 'rap' : 'toi';
         $tu_khoa = $this->get('keyword');
 
         $loc = $model->taoBoLocBan($this->maNhanVien(), $this->maRap(), $pham_vi, $tu_khoa, $tu_ngay, $den_ngay);
@@ -249,7 +230,6 @@ class DieuKhienNhanVien extends DieuKhien
         ]);
     }
 
-    // Xem / in vé của một đơn
     public function inVe(): void
     {
         $model = new DonHang();
@@ -259,7 +239,7 @@ class DieuKhienNhanVien extends DieuKhien
             $this->baoRoiChuyen('loi', 'Không tìm thấy đơn hoặc đơn không thuộc rạp của bạn', 'don_ban');
         }
 
-        $tien_dua = $this->getSo('dua');     // tiền khách đưa (chỉ có khi vừa bán xong và trả tiền mặt)
+        $tien_dua = $this->getSo('dua');
         $cac_ve = (new Ve())->layTheoDon($ma_don);
         $don['la_quay'] = $don['kenh_dat'] === 'QUAY';
         $don['ten_nv'] = $don['ten_nv'] ?? 'Đặt online';
@@ -280,20 +260,16 @@ class DieuKhienNhanVien extends DieuKhien
         ]);
     }
 
-    // ===== Soát vé tại cửa phòng chiếu =====
-
     public function soatVe(): void
     {
         $model = new Ve();
         $ma_nhap = $this->laPost() ? $this->post('ma_ve') : $this->get('ma');
         $loi = '';
 
-        // Bấm "Xác nhận cho vào": đổi vé sang Đã dùng, ghi nhân viên soát và giờ soát
         if ($this->laPost() && $this->post('hanh_dong') === 'xac_nhan') {
             $loi = $this->xacNhanSoat($model, $ma_nhap);
         }
 
-        // Tìm vé và hiển thị kết quả (sau khi xác nhận thất bại thì tra lại để hiện trạng thái mới nhất)
         $ve = null;
         if ($ma_nhap !== '') {
             $ve = $model->timTheoMa($ma_nhap, $this->maRap());
@@ -319,7 +295,6 @@ class DieuKhienNhanVien extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi, hoặc chuyển trang nếu soát thành công
     private function xacNhanSoat(Ve $model, string $ma_nhap): string
     {
         $ve = $model->timTheoMa($ma_nhap, $this->maRap());

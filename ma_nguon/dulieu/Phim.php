@@ -16,7 +16,7 @@ class Phim
         if ($url === '') {
             return '';
         }
-        if (stripos($url, '<iframe') !== false) {                 // nếu dán cả mã iframe thì lấy phần src
+        if (stripos($url, '<iframe') !== false) {
             if (!preg_match('/src\s*=\s*["\']([^"\']+)["\']/i', $url, $kq)) {
                 return '';
             }
@@ -48,8 +48,6 @@ class Phim
             ? 'https://www.youtube-nocookie.com/embed/' . $ma_video : '';
     }
 
-    // ===== Phía khách =====
-
     public function layTheoTrangThai(string $trang_thai): array
     {
         return $this->themCoTrailer($this->csdl->layNhieu(
@@ -57,7 +55,6 @@ class Phim
              FROM phim WHERE Trang_thai = ? ORDER BY Ngay_khoi_chieu DESC", [$trang_thai]));
     }
 
-    // $ma_the_loai = 0 nghĩa là tất cả thể loại
     public function timKiem(string $trang_thai, int $ma_the_loai, string $tu_khoa): array
     {
         $loc = (new BoLoc())->them("Trang_thai = ?", [$trang_thai]);
@@ -77,7 +74,6 @@ class Phim
         return $this->csdl->layMot("SELECT * FROM phim WHERE Ma_phim = ?", [$ma_phim]);
     }
 
-    // Danh sách tên thể loại của một phim
     public function layTenTheLoai(int $ma_phim): array
     {
         $ds = $this->csdl->layNhieu("SELECT tl.Ten_the_loai FROM phim_the_loai ptl
@@ -85,7 +81,6 @@ class Phim
         return array_column($ds, 'ten_the_loai');
     }
 
-    // Thêm cột co_trailer (true / false) cho từng phim để giao diện biết có hiện nút Trailer không
     private function themCoTrailer(array $ds): array
     {
         foreach ($ds as $i => $phim) {
@@ -94,9 +89,6 @@ class Phim
         return $ds;
     }
 
-    // ===== Đánh giá =====
-
-    // Trả về điểm trung bình (diem_tb) và số lượt đánh giá (so_luot)
     public function layDiemDanhGia(int $ma_phim): array
     {
         return $this->csdl->layMot("SELECT AVG(So_sao) AS diem_tb, COUNT(*) AS so_luot FROM danh_gia WHERE Ma_phim = ?", [$ma_phim]);
@@ -113,8 +105,6 @@ class Phim
     {
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM danh_gia WHERE Ma_khach_hang = ?", [$ma_khach])['n'];
     }
-
-    // ===== Phía quản trị =====
 
     public function taoBoLoc(string $tu_khoa, string $trang_thai, int $ma_the_loai): BoLoc
     {
@@ -147,14 +137,12 @@ class Phim
             $loc->thamSo());
     }
 
-    // Số phim: tổng / đang chiếu / sắp chiếu
     public function thongKe(): array
     {
         return $this->csdl->layMot("SELECT COUNT(*) AS tong, COALESCE(SUM(Trang_thai = 'DANG_CHIEU'), 0) AS dang,
                                            COALESCE(SUM(Trang_thai = 'SAP_CHIEU'), 0) AS sap FROM phim");
     }
 
-    // Phim bán chạy nhất: nhiều vé nhất
     public function layBanChay(int $so_luong = 5): array
     {
         return $this->csdl->layNhieu("SELECT p.Ten_phim, COUNT(v.Ma_ve) AS so_ve, SUM(v.Gia_ve) AS doanh_thu
@@ -174,7 +162,6 @@ class Phim
         return array_map('intval', array_column($ds, 'ma_the_loai'));
     }
 
-    // Xóa phim cùng đánh giá và liên kết thể loại: làm trọn cả cụm hoặc không làm gì
     public function xoa(int $ma_phim): void
     {
         $this->csdl->giaoDich(function () use ($ma_phim) {
@@ -184,7 +171,6 @@ class Phim
         });
     }
 
-    // Thêm mới ($ma_phim = 0) hoặc cập nhật phim, rồi ghi lại danh sách thể loại. Trả về mã phim
     public function luu(int $ma_phim, array $f, array $ma_the_loai): int
     {
         return $this->csdl->giaoDich(function () use ($ma_phim, $f, $ma_the_loai) {
@@ -199,7 +185,6 @@ class Phim
                 $ma_phim = $this->csdl->them("INSERT INTO phim (Ten_phim, Mo_ta, Thoi_luong, Ngay_khoi_chieu, Do_tuoi, Ngon_ngu, Quoc_gia, Dao_dien, Dien_vien, Poster, Trailer, Trang_thai)
                                               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", $gia_tri);
             }
-            // Thể loại: xóa hết rồi thêm lại theo các ô đã tick
             $this->csdl->chay("DELETE FROM phim_the_loai WHERE Ma_phim = ?", [$ma_phim]);
             foreach (array_unique($ma_the_loai) as $ma) {
                 $this->csdl->chay("INSERT INTO phim_the_loai (Ma_phim, Ma_the_loai) VALUES (?, ?)", [$ma_phim, $ma]);

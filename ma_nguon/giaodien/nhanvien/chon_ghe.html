@@ -9,7 +9,6 @@
     <input type="hidden" name="csrf" value="{{csrf}}">
     <input type="hidden" name="hanh_dong" value="thanh_toan">
     <div class="bo-cuc-ghe">
-        <!-- === Sơ đồ ghế: mỗi ghế là một ô tick === -->
         <div class="khung so-do-ghe">
             <div class="man-hinh">MÀN HÌNH</div>
             {{#cac_hang}}
@@ -25,7 +24,6 @@
             <p class="chu-thich">Viền hồng: ghế thường | Viền cam: VIP | Viền xanh: ghế đôi | ✕: đã bán / không dùng được</p>
         </div>
 
-        <!-- === Khung thu tiền === -->
         <div class="khung hop-thanh-toan">
             <h3>Thu tiền tại quầy</h3>
             <div class="dong-tt"><span>Ghế đã chọn</span><b id="ds-ghe">Chưa chọn</b></div>
@@ -49,7 +47,6 @@
 </form>
 
 <script>
-// Cập nhật danh sách ghế, tạm tính và tiền thừa mỗi khi nhân viên tick ghế hoặc nhập tiền
 var oGhe = document.querySelectorAll('.so-do-ghe input[type=checkbox]');
 function capNhat() {
     var tong = 0, ds = [];

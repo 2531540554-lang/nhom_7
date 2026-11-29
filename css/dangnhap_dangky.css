@@ -94,7 +94,6 @@
     display: none; 
 }
 
-/* Khung chứa form Đăng nhập Nội bộ (Staff / Admin) */
 .internal-auth-wrapper {
     display: flex;
     justify-content: center;
@@ -150,7 +149,6 @@
     color: var(--dark-pink); 
     font-size: 14px;
 }
-
 
 .captcha-wrapper {
     display: flex;

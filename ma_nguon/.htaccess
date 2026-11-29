@@ -1,4 +1,3 @@
-# Thư mục ma_nguon chỉ chứa mã nguồn nội bộ (lớp PHP và file giao diện), không cho truy cập trực tiếp từ trình duyệt
 <IfModule mod_authz_core.c>
     Require all denied
 </IfModule>

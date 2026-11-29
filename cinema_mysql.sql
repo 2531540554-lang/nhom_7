@@ -1,6 +1,3 @@
--- URA CINEMA - bản MySQL / MariaDB (dùng cho phpMyAdmin trong XAMPP)
--- Cách dùng: phpMyAdmin > tab "Nhập" (hoặc tab SQL) > chọn file này > Thực hiện.
--- File tự tạo database `cinema`, xóa bảng cũ (nếu có) rồi tạo lại, nên chạy lại nhiều lần được.
 SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS cinema CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE cinema;
@@ -10,7 +7,6 @@ DROP TABLE IF EXISTS DANH_GIA, THANH_TOAN, VE, DON_DAT_VE, VOUCHER, SUAT_CHIEU, 
     PHONG_CHIEU, PHIM_THE_LOAI, PHIM, THE_LOAI, NHAN_VIEN, RAP_CHIEU, KHACH_HANG, HANG_THANH_VIEN;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ===================== TẠO BẢNG =====================
 CREATE TABLE HANG_THANH_VIEN
 (
     Ma_hang int AUTO_INCREMENT PRIMARY KEY,
@@ -180,8 +176,6 @@ CREATE TABLE DANH_GIA
     Ngay_danh_gia datetime
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ===================== KHÓA NGOẠI =====================
-
 ALTER TABLE KHACH_HANG ADD CONSTRAINT FK_KH_HANG FOREIGN KEY (Ma_hang) REFERENCES HANG_THANH_VIEN (Ma_hang);
 ALTER TABLE NHAN_VIEN ADD CONSTRAINT FK_NV_RAP FOREIGN KEY (Ma_rap) REFERENCES RAP_CHIEU (Ma_rap);
 ALTER TABLE PHIM_THE_LOAI ADD CONSTRAINT FK_PTL_PHIM FOREIGN KEY (Ma_phim) REFERENCES PHIM (Ma_phim);
@@ -201,14 +195,10 @@ ALTER TABLE VE ADD CONSTRAINT FK_VE_NVSOAT FOREIGN KEY (Ma_nhan_vien_soat) REFER
 ALTER TABLE THANH_TOAN ADD CONSTRAINT FK_TT_DON FOREIGN KEY (Ma_don) REFERENCES DON_DAT_VE (Ma_don);
 ALTER TABLE DANH_GIA ADD CONSTRAINT FK_DG_KH FOREIGN KEY (Ma_khach_hang) REFERENCES KHACH_HANG (Ma_khach_hang);
 ALTER TABLE DANH_GIA ADD CONSTRAINT FK_DG_PHIM FOREIGN KEY (Ma_phim) REFERENCES PHIM (Ma_phim);
--- ===================== RÀNG BUỘC CHỐNG TRÙNG =====================
 
--- Một ghế chỉ bán được một lần cho mỗi suất chiếu
 ALTER TABLE VE ADD CONSTRAINT UQ_VE_SUAT_GHE UNIQUE (Ma_suat_chieu, Ma_ghe);
--- Mỗi khách chỉ đánh giá một lần cho mỗi phim
 ALTER TABLE DANH_GIA ADD CONSTRAINT UQ_DG_KH_PHIM UNIQUE (Ma_khach_hang, Ma_phim);
 
--- ===================== BỔ SUNG CỘT =====================
 ALTER TABLE KHACH_HANG ADD COLUMN Khu_vuc varchar(50);
 ALTER TABLE KHACH_HANG ADD COLUMN Anh_dai_dien varchar(500);
 ALTER TABLE KHACH_HANG MODIFY So_dien_thoai varchar(15) NOT NULL;
@@ -216,7 +206,6 @@ ALTER TABLE KHACH_HANG ADD CONSTRAINT UQ_KH_SDT UNIQUE (So_dien_thoai);
 ALTER TABLE RAP_CHIEU ADD COLUMN Tinh_thanh varchar(50);
 ALTER TABLE PHIM ADD COLUMN Dien_vien varchar(500);
 
--- ===================== DỮ LIỆU =====================
 INSERT INTO HANG_THANH_VIEN (Ten_hang, Chi_tieu_toi_thieu, Ti_le_tich_diem)
 VALUES ('Đồng', 0, 3), ('Bạc', 2000000, 4), ('Vàng', 5000000, 5), ('Kim cương', 10000000, 7);
 INSERT INTO LOAI_GHE (Ten_loai, Phu_thu) VALUES ('Thường', 0), ('VIP', 30000), ('Đôi', 80000);
@@ -227,7 +216,6 @@ SELECT Ma_rap, v.ten, '2D' FROM RAP_CHIEU CROSS JOIN (
     SELECT 'Phòng 01' AS ten UNION ALL SELECT 'Phòng 02' UNION ALL SELECT 'Phòng 03' UNION ALL SELECT 'Phòng 04') v;
 INSERT INTO THE_LOAI (Ten_the_loai) VALUES ('Hành động'), ('Hoạt hình'), ('Tình cảm'), ('Phiêu lưu'), ('Hài kịch'), ('Lịch sử'), ('Cổ trang');
 
--- 3. Phim (49 phim, poster nằm trong thư mục images/<thể loại>/)
 INSERT INTO PHIM (Ten_phim, Mo_ta, Thoi_luong, Ngay_khoi_chieu, Do_tuoi, Poster, Trang_thai) VALUES
     ('Phim 578', 'Nội dung phim Phim 578 (dữ liệu mẫu, nhóm cập nhật lại sau).', 90, DATE_ADD(CURDATE(), INTERVAL -1 DAY), 'T16', 'images/hanh-dong/578.jpg', 'DANG_CHIEU'),
     ('Đội săn quỷ', 'Nội dung phim Đội săn quỷ (dữ liệu mẫu, nhóm cập nhật lại sau).', 97, DATE_ADD(CURDATE(), INTERVAL -2 DAY), 'T13', 'images/hanh-dong/doi-san-quy.jpg', 'DANG_CHIEU'),
@@ -279,7 +267,6 @@ INSERT INTO PHIM (Ten_phim, Mo_ta, Thoi_luong, Ngay_khoi_chieu, Do_tuoi, Poster,
     ('Thương công chúa', 'Nội dung phim Thương công chúa (dữ liệu mẫu, nhóm cập nhật lại sau).', 119, DATE_ADD(CURDATE(), INTERVAL -8 DAY), 'T13', 'images/co-trang/thuong-cong-chua.jpg', 'DANG_CHIEU'),
     ('Trường An 24 kế', 'Nội dung phim Trường An 24 kế (dữ liệu mẫu, nhóm cập nhật lại sau).', 126, DATE_ADD(CURDATE(), INTERVAL 55 DAY), 'T16', 'images/co-trang/truong-an-24-ke.jpg', 'SAP_CHIEU');
 
--- Gán thể loại cho phim (nhận diện phim qua đường dẫn poster)
 INSERT INTO PHIM_THE_LOAI (Ma_phim, Ma_the_loai)
 SELECT p.Ma_phim, t.Ma_the_loai
 FROM (
@@ -339,7 +326,6 @@ FROM (
 JOIN PHIM p ON p.Poster = v.poster
 JOIN THE_LOAI t ON t.Ten_the_loai = v.the_loai;
 
--- 4. Ghế: mỗi phòng 5 hàng (A-B thường, C-D VIP: 6 ghế/hàng; E ghế đôi: 3 ghế)
 INSERT INTO GHE (Ma_phong, Ma_loai_ghe, Hang_ghe, So_ghe, Tinh_trang)
 SELECT ph.Ma_phong,
        (SELECT lg.Ma_loai_ghe FROM LOAI_GHE lg
@@ -350,7 +336,6 @@ CROSS JOIN (SELECT 0 AS n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT
 CROSS JOIN (SELECT 1 AS so UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6) s
 WHERE h.n < 4 OR s.so <= 3;
 
--- 5. Suất chiếu: mỗi phim đang chiếu có 3 suất liên tiếp (phân đều 4 phòng, không chồng giờ)
 INSERT INTO SUAT_CHIEU (Ma_phim, Ma_phong, Thoi_gian_bat_dau, Thoi_gian_ket_thuc, Gia_co_ban, Trang_thai)
 SELECT x.Ma_phim, x.Ma_phong, x.bd, DATE_ADD(x.bd, INTERVAL x.Thoi_luong MINUTE), 60000, 'MO_BAN'
 FROM (
@@ -366,7 +351,6 @@ FROM (
     CROSS JOIN (SELECT 1 AS d UNION ALL SELECT 2 UNION ALL SELECT 3) ngay
 ) x;
 
--- 6. Khách hàng mẫu: demo@ura.vn / mật khẩu 123456, kèm vài đánh giá
 INSERT INTO KHACH_HANG (Ho_ten, Email, So_dien_thoai, Mat_khau_ma_hoa, Ngay_sinh, Khu_vuc, Diem_tich_luy, Tong_chi_tieu, Ma_hang)
 VALUES ('Khách Demo', 'demo@ura.vn', '0900000001', '$2b$12$AtECPkzdYvDCTdwC4MDUV.AJUR4Oge4x2MIeJVEFDHEC8c6IIUUIy', '2000-01-01', 'TP.HCM', 0, 0,
         (SELECT Ma_hang FROM HANG_THANH_VIEN ORDER BY Chi_tieu_toi_thieu LIMIT 1));

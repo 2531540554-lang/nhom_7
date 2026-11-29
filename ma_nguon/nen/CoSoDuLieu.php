@@ -1,7 +1,5 @@
 <?php
 
-// Kết nối MySQL bằng mysqli. Cả website chỉ dùng 1 kết nối (CoSoDuLieu::lay()).
-// Mọi câu SQL đều truyền tham số bằng dấu ? để tránh SQL injection.
 class CoSoDuLieu
 {
     private const MAY_CHU   = '127.0.0.1';
@@ -14,7 +12,7 @@ class CoSoDuLieu
 
     private function __construct()
     {
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);   // lỗi SQL sẽ ném ngoại lệ
+        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
         try {
             $this->ket_noi = new mysqli(self::MAY_CHU, self::TAI_KHOAN, self::MAT_KHAU, self::TEN_CSDL);
             $this->ket_noi->set_charset('utf8mb4');
@@ -32,7 +30,6 @@ class CoSoDuLieu
         return self::$the_hien;
     }
 
-    // SELECT nhiều dòng. Tên cột trả về luôn viết thường (ma_phim, ten_phim, ...)
     public function layNhieu(string $sql, array $tham_so = []): array
     {
         $cau_lenh = $this->thucThi($sql, $tham_so);
@@ -42,14 +39,12 @@ class CoSoDuLieu
         return array_map(fn($dong) => array_change_key_case($dong, CASE_LOWER), $ds);
     }
 
-    // SELECT 1 dòng (không có thì trả về null)
     public function layMot(string $sql, array $tham_so = []): ?array
     {
         $ds = $this->layNhieu($sql, $tham_so);
         return $ds[0] ?? null;
     }
 
-    // INSERT / UPDATE / DELETE. Trả về số dòng bị ảnh hưởng
     public function chay(string $sql, array $tham_so = []): int
     {
         $cau_lenh = $this->thucThi($sql, $tham_so);
@@ -58,7 +53,6 @@ class CoSoDuLieu
         return $so_dong;
     }
 
-    // INSERT. Trả về mã tự tăng vừa tạo
     public function them(string $sql, array $tham_so = []): int
     {
         $cau_lenh = $this->thucThi($sql, $tham_so);
@@ -67,7 +61,6 @@ class CoSoDuLieu
         return $ma_moi;
     }
 
-    // Làm trọn một cụm việc: xong hết thì lưu, có lỗi thì hoàn tác tất cả rồi ném lỗi ra tiếp
     public function giaoDich(callable $viec): mixed
     {
         $this->ket_noi->begin_transaction();
@@ -81,7 +74,6 @@ class CoSoDuLieu
         }
     }
 
-    // Chuẩn bị câu SQL, gắn tham số (tự đoán kiểu i / d / s) rồi chạy
     private function thucThi(string $sql, array $tham_so): mysqli_stmt
     {
         $cau_lenh = $this->ket_noi->prepare($sql);

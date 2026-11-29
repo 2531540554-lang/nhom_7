@@ -14,7 +14,6 @@ class TheLoai
         return $this->csdl->layNhieu("SELECT Ma_the_loai, Ten_the_loai FROM the_loai ORDER BY Ten_the_loai");
     }
 
-    // Trang danh mục của khách: kèm số phim đang chiếu / sắp chiếu
     public function layKemSoPhim(): array
     {
         return $this->csdl->layNhieu("SELECT tl.Ma_the_loai, tl.Ten_the_loai, COUNT(p.Ma_phim) AS so_phim
@@ -25,7 +24,6 @@ class TheLoai
                                       ORDER BY tl.Ten_the_loai");
     }
 
-    // Trang quản trị: kèm số phim thuộc thể loại, có thể tìm theo tên
     public function layThongKe(string $tu_khoa): array
     {
         $sql = "SELECT t.Ma_the_loai, t.Ten_the_loai, COUNT(ptl.Ma_phim) AS so_phim
@@ -48,7 +46,6 @@ class TheLoai
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM the_loai")['n'];
     }
 
-    // Có thể loại khác (không phải $ma_loai_tru) trùng tên chưa
     public function trungTen(string $ten, int $ma_loai_tru): bool
     {
         return (bool)$this->csdl->layMot("SELECT Ma_the_loai FROM the_loai WHERE Ten_the_loai = ? AND Ma_the_loai <> ?", [$ten, $ma_loai_tru]);

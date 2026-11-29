@@ -26,7 +26,6 @@
         .ghe input:checked + span { background: #D81B60; color: #fff; border-color: #D81B60; }
         .ghe.ban span { background: #ddd; color: #999; border-color: #ccc; cursor: not-allowed; }
         .user-action { display: flex; align-items: center; gap: 12px; }
-/* Khung tổng thể */
 .customer-dashboard {
     display: flex;
     flex-direction: column;
@@ -36,7 +35,6 @@
     font-family: Arial, sans-serif;
 }
 
-/* Thẻ thông tin cấp độ */
 .card-level {
     background: #f9f9f9;
     border: 1px solid #e0e0e0;
@@ -64,7 +62,6 @@
     font-weight: 500;
 }
 
-/* Nhóm thống kê dạng lưới */
 .stats-group {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

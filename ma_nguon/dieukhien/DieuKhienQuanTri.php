@@ -1,6 +1,5 @@
 <?php
 
-// Toàn bộ các trang quản trị (thư mục quantri/). ?trang=phim chạy hàm phim(), dùng file giaodien/quantri/phim.html
 class DieuKhienQuanTri extends DieuKhien
 {
     protected string $khu = 'quantri';
@@ -11,13 +10,11 @@ class DieuKhienQuanTri extends DieuKhien
     private const DO_TUOI = ['P', 'K', 'T13', 'T16', 'T18'];
     private const TRANG_THAI_PHIM = ['SAP_CHIEU' => 'Sắp chiếu', 'DANG_CHIEU' => 'Đang chiếu', 'NGUNG_CHIEU' => 'Ngừng chiếu (ẩn khỏi website)'];
 
-    // Mỗi trang thuộc mục menu nào (để tô sáng mục đang xem)
     private const MUC_MENU = ['trang_chu' => 'trang_chu', 'the_loai' => 'the_loai', 'phim' => 'phim', 'form_phim' => 'phim',
                               'don_hang' => 'don_hang', 'chi_tiet_don' => 'don_hang', 'nguoi_dung' => 'nguoi_dung', 'sua_nguoi_dung' => 'nguoi_dung'];
     private const MENU = ['trang_chu' => '📊 Trang chủ', 'the_loai' => '🏷️ Thể loại', 'phim' => '🎬 Phim',
                           'don_hang' => '🧾 Đơn hàng', 'nguoi_dung' => '👥 Người dùng'];
 
-    // Chưa đăng nhập quản trị thì chỉ được vào trang đăng nhập
     protected function truocKhiChay(string $trang): void
     {
         if ($trang !== 'dang_nhap' && !$this->phien->co('quan_tri')) {
@@ -30,7 +27,6 @@ class DieuKhienQuanTri extends DieuKhien
         return parent::duLieuChung() + ['ten_quan_tri' => $this->phien->lay('quan_tri')['ho_ten'] ?? ''];
     }
 
-    // Thêm danh sách menu (mục đang xem được tô sáng) vào mọi trang
     protected function hienThi(string $trang, array $du_lieu = []): void
     {
         $cac_muc = [];
@@ -39,8 +35,6 @@ class DieuKhienQuanTri extends DieuKhien
         }
         parent::hienThi($trang, $du_lieu + ['menu' => $cac_muc]);
     }
-
-    // ===== Đăng nhập / đăng xuất =====
 
     public function dangNhap(): void
     {
@@ -74,8 +68,6 @@ class DieuKhienQuanTri extends DieuKhien
         $this->chuyenDen('dang_nhap');
     }
 
-    // ===== Trang chủ =====
-
     public function trangChu(): void
     {
         $model_phim = new Phim();
@@ -105,8 +97,6 @@ class DieuKhienQuanTri extends DieuKhien
             'khach_moi'   => $khach_moi,
         ]);
     }
-
-    // ===== Thể loại =====
 
     public function theLoai(): void
     {
@@ -145,7 +135,6 @@ class DieuKhienQuanTri extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi, hoặc chuyển trang nếu lưu thành công
     private function luuTheLoai(TheLoai $model, string $hanh_dong, int $ma_the_loai, string $ten): string
     {
         if ($ten === '') {
@@ -173,7 +162,6 @@ class DieuKhienQuanTri extends DieuKhien
 
     private function xoaTheLoai(TheLoai $model, int $ma_the_loai): void
     {
-        // Còn phim thuộc thể loại thì không cho xóa
         $so_phim = $model->demPhim($ma_the_loai);
         if ($so_phim > 0) {
             $this->baoRoiChuyen('loi', "Không thể xóa: còn $so_phim phim thuộc thể loại này. Hãy đổi thể loại của các phim đó trước.", 'the_loai');
@@ -186,8 +174,6 @@ class DieuKhienQuanTri extends DieuKhien
             $this->baoRoiChuyen('loi', 'Không xóa được thể loại', 'the_loai');
         }
     }
-
-    // ===== Phim =====
 
     public function phim(): void
     {
@@ -240,7 +226,6 @@ class DieuKhienQuanTri extends DieuKhien
         }
     }
 
-    // Thêm phim (không có ?id) hoặc sửa phim (?id=...)
     public function formPhim(): void
     {
         $model = new Phim();
@@ -256,7 +241,6 @@ class DieuKhienQuanTri extends DieuKhien
         $loi = '';
 
         if ($this->laPost()) {
-            // Poster không có ở đây: nó đi qua ô tải file, nếu không chọn ảnh mới thì giữ ảnh cũ
             foreach (['ten_phim', 'mo_ta', 'thoi_luong', 'ngay_khoi_chieu', 'do_tuoi', 'ngon_ngu', 'quoc_gia', 'dao_dien', 'dien_vien', 'trailer', 'trang_thai'] as $cot) {
                 $f[$cot] = $this->post($cot);
             }
@@ -270,7 +254,7 @@ class DieuKhienQuanTri extends DieuKhien
 
         $cac_do_tuoi = self::DO_TUOI;
         if ($f['do_tuoi'] !== '' && !in_array($f['do_tuoi'], $cac_do_tuoi, true)) {
-            $cac_do_tuoi[] = $f['do_tuoi'];            // giữ cả giá trị lạ đang có trong CSDL để không mất dữ liệu
+            $cac_do_tuoi[] = $f['do_tuoi'];
         }
         $cac_trang_thai = [];
         foreach (self::TRANG_THAI_PHIM as $ma => $ten) {
@@ -288,7 +272,6 @@ class DieuKhienQuanTri extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi đầu tiên gặp phải, hoặc chuỗi rỗng. Nếu hợp lệ, link trailer được đổi sang dạng nhúng gọn (qua tham chiếu)
     private function kiemTraPhim(array &$f, array $ma_the_loai): string
     {
         if ($f['ten_phim'] === '' || mb_strlen($f['ten_phim']) > 200) {
@@ -316,12 +299,11 @@ class DieuKhienQuanTri extends DieuKhien
             return 'Hãy chọn ít nhất một thể loại';
         }
         if ($f['trailer'] !== '') {
-            $f['trailer'] = Phim::linkNhungYoutube($f['trailer']);   // lưu link embed gọn, dưới 500 ký tự
+            $f['trailer'] = Phim::linkNhungYoutube($f['trailer']);
         }
         return '';
     }
 
-    // Lưu poster (nếu có chọn ảnh) rồi lưu phim. Thành công thì chuyển trang, thất bại trả về câu báo lỗi
     private function luuPhim(Phim $model, int $ma_phim, array $f, array $ma_the_loai): string
     {
         $tep = $this->tepTai('poster_file');
@@ -334,13 +316,11 @@ class DieuKhienQuanTri extends DieuKhien
             error_log($e->getMessage());
             return 'Không lưu được phim, vui lòng thử lại';
         } catch (Exception $e) {
-            return $e->getMessage();           // lỗi tải ảnh: câu báo lỗi đã viết sẵn
+            return $e->getMessage();
         }
         $this->baoRoiChuyen('ok', ($ma_phim ? 'Đã cập nhật phim' : 'Đã thêm phim') . " \"{$f['ten_phim']}\"", 'phim');
         return '';
     }
-
-    // ===== Đơn hàng =====
 
     public function donHang(): void
     {
@@ -421,8 +401,6 @@ class DieuKhienQuanTri extends DieuKhien
         }
     }
 
-    // ===== Người dùng (khách hàng) =====
-
     public function nguoiDung(): void
     {
         $model = new KhachHang();
@@ -449,7 +427,6 @@ class DieuKhienQuanTri extends DieuKhien
 
     private function xoaKhach(KhachHang $model, int $ma_khach): void
     {
-        // Khách đã có đơn đặt vé thì không xóa, vì sẽ mất lịch sử bán vé
         $so_don = (new DonHang())->demCuaKhach($ma_khach);
         if ($so_don > 0) {
             $this->baoRoiChuyen('loi', "Không thể xóa: khách này đã có $so_don đơn đặt vé.", 'nguoi_dung');
@@ -510,7 +487,6 @@ class DieuKhienQuanTri extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi đầu tiên gặp phải, hoặc chuỗi rỗng
     private function kiemTraKhach(KhachHang $model, array $f, string $mat_khau_moi, array $cac_ma_hang, int $ma_khach): string
     {
         if ($f['ho_ten'] === '' || mb_strlen($f['ho_ten']) > 100) {

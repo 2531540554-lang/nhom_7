@@ -1,13 +1,8 @@
 <?php
 
-// Đơn đặt vé và thanh toán. Việc tạo đơn (đơn + vé + thanh toán + voucher + tích điểm) được làm trọn trong 1 giao dịch.
-// Lỗi do người dùng (hết lượt voucher, thiếu tiền...) được ném ra bằng Exception có câu báo lỗi sẵn;
-// lỗi cơ sở dữ liệu (ví dụ ghế vừa bị người khác mua) là mysqli_sql_exception.
 class DonHang
 {
-    // Câu FROM dùng chung cho danh sách đơn của quản trị
     private const TU_QUAN_TRI = "FROM don_dat_ve d LEFT JOIN khach_hang k ON k.Ma_khach_hang = d.Ma_khach_hang";
-    // Câu FROM dùng chung cho danh sách đơn của nhân viên
     private const TU_NHAN_VIEN = "FROM don_dat_ve d LEFT JOIN khach_hang k ON k.Ma_khach_hang = d.Ma_khach_hang
                                   LEFT JOIN nhan_vien nv ON nv.Ma_nhan_vien = d.Ma_nhan_vien";
 
@@ -26,9 +21,6 @@ class DonHang
         $this->suat_chieu = new SuatChieu();
     }
 
-    // ===== Tạo đơn =====
-
-    // Khách thanh toán giỏ vé trên web. $gio là kết quả của GioVe::chiTiet(). Trả về mã đơn
     public function thanhToanOnline(int $ma_khach, array $gio, string $ma_voucher): int
     {
         $dong_ve = [];
@@ -45,15 +37,13 @@ class DonHang
 
         $ket_qua = $ma_voucher !== '' ? $this->voucher->kiemTra($ma_voucher, $tong) : $this->voucher->khongDung();
         if (!$ket_qua['hop_le']) {
-            $ket_qua = $this->voucher->khongDung();   // voucher hết hiệu lực thì bỏ qua, vẫn thanh toán bình thường
+            $ket_qua = $this->voucher->khongDung();
         }
         return $this->taoDon($dong_ve, $ket_qua, 'WEB', $ma_khach, null, 'ONLINE', 'DEMO-', 6);
     }
 
-    // Nhân viên bán vé tại quầy. Ném Exception nếu dữ liệu không hợp lệ. Trả về mã đơn
     public function banVeTaiQuay(int $ma_nhan_vien, int $ma_suat, array $ds_ghe, string $sdt, string $ma_code, string $phuong_thuc, string $tien_dua): int
     {
-        // Giá vé luôn lấy lại từ CSDL (không tin dữ liệu từ trình duyệt)
         $ghe_hop_le = $this->suat_chieu->layGiaGhe($ma_suat, $ds_ghe);
         if (count($ghe_hop_le) !== count($ds_ghe)) {
             throw new Exception("Có ghế không hợp lệ, vui lòng chọn lại");
@@ -78,7 +68,6 @@ class DonHang
             throw new Exception("Tiền khách đưa chưa đủ (cần " . number_format($phai_tra, 0, ',', '.') . " đ)");
         }
 
-        // Tìm khách theo số điện thoại để tích điểm (không có thì vẫn bán bình thường)
         $khach = $sdt !== '' ? $this->khach_hang->timTheoSdt($sdt) : null;
         $ma_khach = $khach ? (int)$khach['ma_khach_hang'] : null;
 
@@ -95,35 +84,28 @@ class DonHang
 
         return $this->csdl->giaoDich(function () use ($dong_ve, $kenh_dat, $ma_khach, $ma_nhan_vien, $phuong_thuc,
                                                       $tien_to_ma_gd, $so_byte_ma_gd, $tong, $giam, $phai_tra, $ma_voucher) {
-            // 1) Tạo đơn
             $ma_don = $this->csdl->them("INSERT INTO don_dat_ve (Ma_khach_hang, Ma_nhan_vien, Ma_voucher, Kenh_dat, Ngay_dat, Tong_tien_truoc_giam, Tien_giam, Tong_thanh_toan, Trang_thai)
                                          VALUES (?, ?, ?, ?, NOW(), ?, ?, ?, 'DA_THANH_TOAN')",
                                         [$ma_khach, $ma_nhan_vien, $ma_voucher, $kenh_dat, $tong, $giam, $phai_tra]);
 
-            // 2) Mỗi ghế một dòng vé. Ràng buộc UNIQUE(Ma_suat_chieu, Ma_ghe) báo lỗi nếu ghế vừa bị bán
             foreach ($dong_ve as $dong) {
                 $this->ve->them($ma_don, $dong['ma_suat_chieu'], $dong['ma_ghe'], $dong['gia_ve']);
             }
 
-            // 3) Ghi nhận thanh toán
             $this->csdl->chay("INSERT INTO thanh_toan (Ma_don, Phuong_thuc, So_tien, Ma_giao_dich_cong, Trang_thai, Thoi_gian)
                                VALUES (?, ?, ?, ?, 'THANH_CONG', NOW())",
                               [$ma_don, $phuong_thuc, $phai_tra, $tien_to_ma_gd . strtoupper(bin2hex(random_bytes($so_byte_ma_gd)))]);
 
-            // 4) Dùng voucher: tăng số lượt đã dùng (chỉ khi còn lượt)
             if ($ma_voucher !== null && !$this->voucher->tangLuotDung($ma_voucher)) {
                 throw new Exception("Voucher vừa hết lượt");
             }
 
-            // 5) Có khách thành viên: tích điểm theo hạng, cộng chi tiêu, xét lại hạng
             if ($ma_khach) {
                 $this->khach_hang->tichDiem($ma_khach, $phai_tra);
             }
             return $ma_don;
         });
     }
-
-    // ===== Thanh toán của đơn =====
 
     public function layThanhToan(int $ma_don): array
     {
@@ -136,8 +118,6 @@ class DonHang
         $tt = $this->csdl->layMot("SELECT Phuong_thuc FROM thanh_toan WHERE Ma_don = ? ORDER BY Ma_thanh_toan DESC LIMIT 1", [$ma_don]);
         return $tt['phuong_thuc'] ?? '';
     }
-
-    // ===== Phía quản trị =====
 
     public function thongKeTongQuan(): array
     {
@@ -206,7 +186,6 @@ class DonHang
                                       WHERE Ma_khach_hang = ? ORDER BY Ma_don DESC LIMIT " . (int)$so_luong, [$ma_khach]);
     }
 
-    // Một đơn, chỉ khi nó thuộc về khách này
     public function timCuaKhach(int $ma_don, int $ma_khach): ?array
     {
         return $this->csdl->layMot("SELECT Ma_don, Ngay_dat, Tien_giam, Tong_thanh_toan, Trang_thai FROM don_dat_ve
@@ -218,8 +197,6 @@ class DonHang
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM don_dat_ve WHERE Ma_khach_hang = ?", [$ma_khach])['n'];
     }
 
-    // Hủy đơn: thu hồi vé (ghế được bán lại), hoàn tiền, trả lại 1 lượt dùng voucher.
-    // Điểm tích lũy và tổng chi tiêu của khách không bị thay đổi. Không hủy được thì ném Exception có câu báo lỗi
     public function huy(array $don): void
     {
         $ma_don = (int)$don['ma_don'];
@@ -241,16 +218,12 @@ class DonHang
         });
     }
 
-    // ===== Phía nhân viên bán vé =====
-
-    // Số đơn và doanh thu hôm nay của một nhân viên
     public function thongKeBanHomNay(int $ma_nhan_vien): array
     {
         return $this->csdl->layMot("SELECT COUNT(*) AS so_don, COALESCE(SUM(Tong_thanh_toan), 0) AS doanh_thu
                                     FROM don_dat_ve WHERE Ma_nhan_vien = ? AND Trang_thai = 'DA_THANH_TOAN' AND DATE(Ngay_dat) = CURDATE()", [$ma_nhan_vien]);
     }
 
-    // $pham_vi: 'toi' = đơn do mình bán, 'rap' = mọi đơn có vé tại rạp của mình
     public function taoBoLocBan(int $ma_nhan_vien, int $ma_rap, string $pham_vi, string $tu_khoa, string $tu_ngay, string $den_ngay): BoLoc
     {
         $loc = new BoLoc();
@@ -272,7 +245,6 @@ class DonHang
         return $loc;
     }
 
-    // Trả về ['n' => số đơn, 'tong_tien' => tổng tiền đã thu]
     public function thongKeBan(BoLoc $loc): array
     {
         return $this->csdl->layMot("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN d.Trang_thai = 'DA_THANH_TOAN' THEN d.Tong_thanh_toan END), 0) AS tong_tien "
@@ -287,7 +259,6 @@ class DonHang
                                      $loc->thamSo());
     }
 
-    // Đơn để xem / in vé: do nhân viên này bán, hoặc có vé của suất chiếu tại rạp của nhân viên
     public function timDeInVe(int $ma_don, int $ma_nhan_vien, int $ma_rap): ?array
     {
         $tham_so = [$ma_don, $ma_nhan_vien];

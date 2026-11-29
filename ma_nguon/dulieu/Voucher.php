@@ -2,7 +2,6 @@
 
 class Voucher
 {
-    // Điều kiện "voucher còn dùng được" (đang hoạt động, còn hạn, còn lượt) dùng chung cho nhiều câu SQL
     private const CON_HIEU_LUC = "Trang_thai = 'HOAT_DONG' AND (Ngay_het_han IS NULL OR Ngay_het_han >= NOW())
                                   AND (So_luong IS NULL OR So_da_dung < So_luong)";
 
@@ -13,8 +12,6 @@ class Voucher
         $this->csdl = CoSoDuLieu::lay();
     }
 
-    // Kiểm tra mã giảm giá cho đơn có tổng tiền $tong.
-    // Trả về ['hop_le' => bool, 'voucher' => dòng voucher hoặc null, 'giam' => số tiền giảm, 'loi' => câu báo lỗi]
     public function kiemTra(string $ma_code, int $tong): array
     {
         $v = $this->csdl->layMot("SELECT * FROM voucher WHERE Ma_code = ? AND Trang_thai = 'HOAT_DONG'
@@ -34,13 +31,11 @@ class Voucher
         return ['hop_le' => true, 'voucher' => $v, 'giam' => (int)min($giam, $tong), 'loi' => ''];
     }
 
-    // Kết quả "không dùng voucher" (kèm câu báo lỗi nếu có)
     public function khongDung(string $loi = ''): array
     {
         return ['hop_le' => false, 'voucher' => null, 'giam' => 0, 'loi' => $loi];
     }
 
-    // Vài voucher gợi ý cho khách
     public function layGoiY(int $so_luong = 3): array
     {
         return $this->csdl->layNhieu("SELECT Ma_code FROM voucher WHERE " . self::CON_HIEU_LUC . " ORDER BY Ma_voucher LIMIT " . (int)$so_luong);
@@ -51,7 +46,6 @@ class Voucher
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM voucher WHERE " . self::CON_HIEU_LUC)['n'];
     }
 
-    // Tăng số lượt đã dùng, chỉ khi còn lượt. Trả về false nếu voucher vừa hết lượt
     public function tangLuotDung(int $ma_voucher): bool
     {
         return $this->csdl->chay("UPDATE voucher SET So_da_dung = So_da_dung + 1

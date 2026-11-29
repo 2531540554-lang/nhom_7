@@ -1,7 +1,5 @@
 <?php
 
-// Toàn bộ các trang dành cho khách xem phim (index.php ở thư mục gốc).
-// Mỗi hàm public là một trang: ?trang=chi_tiet_phim chạy hàm chiTietPhim(), và dùng file giaodien/khach/chi_tiet_phim.html
 class DieuKhienKhach extends DieuKhien
 {
     protected string $khu = 'khach';
@@ -10,7 +8,7 @@ class DieuKhienKhach extends DieuKhien
                                   'gio_hang', 'dat_ve', 've_cua_toi', 'dang_nhap', 'dang_ky', 'dang_xuat', 'thong_tin'];
 
     private const KHU_VUC = ['TP.HCM', 'Hà Nội', 'Đà Nẵng'];
-    private const TRANG_QUAY_LAI = ['trang_chu', 'gio_hang', 'dat_ve', 'thong_tin', 've_cua_toi'];   // chỉ cho quay lại các trang này sau khi đăng nhập
+    private const TRANG_QUAY_LAI = ['trang_chu', 'gio_hang', 'dat_ve', 'thong_tin', 've_cua_toi'];
 
     private GioVe $gio_ve;
 
@@ -30,7 +28,6 @@ class DieuKhienKhach extends DieuKhien
         ];
     }
 
-    // Trang cần đăng nhập: chưa đăng nhập thì chuyển sang trang đăng nhập, xong quay lại trang cũ
     private function yeuCauDangNhap(string $trang_hien_tai): int
     {
         $khach = $this->phien->lay('khach');
@@ -39,8 +36,6 @@ class DieuKhienKhach extends DieuKhien
         }
         return (int)$khach['id'];
     }
-
-    // ===== Xem phim =====
 
     public function trangChu(): void
     {
@@ -60,11 +55,10 @@ class DieuKhienKhach extends DieuKhien
         ]);
     }
 
-    // Tìm phim theo thể loại / từ khóa, tách tab "Đang chiếu" và "Sắp chiếu"
     public function phimTheoLoai(): void
     {
         $trang_thai = $this->get('trang_thai') === 'SAP_CHIEU' ? 'SAP_CHIEU' : 'DANG_CHIEU';
-        $ma_the_loai = $this->getSo('the_loai');          // 0 = tất cả thể loại
+        $ma_the_loai = $this->getSo('the_loai');
         $tu_khoa = $this->get('keyword');
         $cac_the_loai = (new TheLoai())->layTatCa();
 
@@ -125,8 +119,6 @@ class DieuKhienKhach extends DieuKhien
         ]);
     }
 
-    // ===== Chọn suất, chọn ghế, giỏ vé =====
-
     public function chonSuat(): void
     {
         $phim = (new Phim())->timTheoId($this->getSo('phim'));
@@ -158,7 +150,7 @@ class DieuKhienKhach extends DieuKhien
 
     public function gioHang(): void
     {
-        if ($this->laPost()) {                      // thêm / xóa ghế đều gửi bằng POST (có mã bảo vệ)
+        if ($this->laPost()) {
             $hanh_dong = $this->post('hanh_dong');
             if ($hanh_dong === 'them') {
                 $ma_suat = $this->postSo('suat');
@@ -182,8 +174,6 @@ class DieuKhienKhach extends DieuKhien
             'tong'    => GioVe::tongTien($gio),
         ]);
     }
-
-    // ===== Đặt vé và thanh toán =====
 
     public function datVe(): void
     {
@@ -214,7 +204,7 @@ class DieuKhienKhach extends DieuKhien
                 $ma_don = (new DonHang())->thanhToanOnline($ma_khach, $this->gio_ve->chiTiet(), $this->gio_ve->layMaVoucher());
                 $this->gio_ve->hoanTat();
                 $this->chuyenDen('ve_cua_toi', ['don' => $ma_don, 'ok' => 1]);
-            } catch (Exception $e) {   // gồm cả lỗi CSDL, ví dụ ghế vừa bị người khác đặt
+            } catch (Exception $e) {
                 $loi = 'Thanh toán chưa thành công: có ghế vừa được người khác đặt hoặc voucher không còn hiệu lực. Vui lòng kiểm tra lại giỏ vé.';
             }
         }
@@ -229,7 +219,7 @@ class DieuKhienKhach extends DieuKhien
         if ($this->gio_ve->layMaVoucher() !== '') {
             $ket_qua = $voucher->kiemTra($this->gio_ve->layMaVoucher(), $tong);
             if (!$ket_qua['hop_le']) {
-                $this->gio_ve->boVoucher();   // voucher hết hiệu lực thì tự gỡ
+                $this->gio_ve->boVoucher();
                 $loi = $loi ?: $ket_qua['loi'];
             }
         }
@@ -250,13 +240,12 @@ class DieuKhienKhach extends DieuKhien
         ]);
     }
 
-    // Vé của tôi: xem các đơn đã đặt; mở một đơn (?don=...) để xem từng vé. Đây cũng là trang hiện sau khi thanh toán xong
     public function veCuaToi(): void
     {
         $ma_khach = $this->yeuCauDangNhap('ve_cua_toi');
         $don_hang = new DonHang();
         $ma_don = $this->getSo('don');
-        $don = $ma_don ? $don_hang->timCuaKhach($ma_don, $ma_khach) : null;   // chỉ xem được đơn của chính mình
+        $don = $ma_don ? $don_hang->timCuaKhach($ma_don, $ma_khach) : null;
 
         $this->hienThi('ve_cua_toi', [
             'tieu_de'   => 'Vé của tôi',
@@ -266,8 +255,6 @@ class DieuKhienKhach extends DieuKhien
             'cac_don'   => $don_hang->layGanDayCuaKhach($ma_khach, 20),
         ]);
     }
-
-    // ===== Tài khoản =====
 
     public function dangNhap(): void
     {
@@ -281,7 +268,6 @@ class DieuKhienKhach extends DieuKhien
                 $loi = 'Mã xác nhận không đúng';
             } else {
                 $khach = (new KhachHang())->timTheoTaiKhoan($this->post('tai_khoan'));
-                // Thông báo chung cho cả "sai tài khoản" và "sai mật khẩu" để không lộ tài khoản nào tồn tại
                 if (!$khach || !password_verify($this->postNguyen('mat_khau'), $khach['mat_khau_ma_hoa'])) {
                     $this->ghiNhanDangNhapSai();
                     $loi = 'Sai tài khoản hoặc mật khẩu';
@@ -347,7 +333,6 @@ class DieuKhienKhach extends DieuKhien
         ]);
     }
 
-    // Trả về câu báo lỗi đầu tiên gặp phải, hoặc chuỗi rỗng nếu hợp lệ
     private function kiemTraDangKy(string $ho_ten, string $email, string $sdt, string $mat_khau, string $ngay_sinh, string $khu_vuc): string
     {
         if ($ho_ten === '' || $email === '' || $sdt === '' || $ngay_sinh === '' || $khu_vuc === '') {
@@ -419,11 +404,10 @@ class DieuKhienKhach extends DieuKhien
             'da_xem'        => $ve->demPhimDaXem($ma_khach),
             'so_danh_gia'   => (new Phim())->demDanhGiaCuaKhach($ma_khach),
             'so_voucher'    => (new Voucher())->demConHieuLuc(),
-            'ma_thanh_vien' => 'URA' . str_pad((string)$ho_so['ma_khach_hang'], 6, '0', STR_PAD_LEFT),   // mã số thành viên cấp khi đăng ký
+            'ma_thanh_vien' => 'URA' . str_pad((string)$ho_so['ma_khach_hang'], 6, '0', STR_PAD_LEFT),
         ]);
     }
 
-    // Trả về câu báo lỗi, hoặc chuyển trang nếu lưu thành công
     private function luuThongTin(int $ma_khach, KhachHang $khach): string
     {
         $ho_ten = $this->post('ho_ten');
@@ -446,7 +430,6 @@ class DieuKhienKhach extends DieuKhien
         return '';
     }
 
-    // Trả về câu báo lỗi, hoặc chuyển trang nếu đổi ảnh thành công
     private function doiAnhDaiDien(int $ma_khach, KhachHang $khach): string
     {
         try {
@@ -460,8 +443,6 @@ class DieuKhienKhach extends DieuKhien
         $this->chuyenDen('thong_tin', ['ok' => 'anh']);
         return '';
     }
-
-    // ===== Mã xác nhận (captcha) 4 ký tự, mỗi mã chỉ dùng được 1 lần =====
 
     private function taoCaptcha(): string
     {

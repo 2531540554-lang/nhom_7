@@ -1,19 +1,17 @@
 <?php
 
-// Phiên làm việc (session): lưu người đang đăng nhập, giỏ vé, mã bảo vệ form...
 class Phien
 {
     public function __construct()
     {
         if (session_status() === PHP_SESSION_NONE) {
-            ini_set('session.use_strict_mode', '1');            // không nhận mã phiên do người lạ tự đặt
+            ini_set('session.use_strict_mode', '1');
             ini_set('session.gc_maxlifetime', '2592000');
             session_set_cookie_params(self::tuyChonCookie());
             session_start();
         }
     }
 
-    // Cookie chỉ gửi qua HTTP (JavaScript không đọc được) và không gửi kèm khi bị trang khác kích hoạt
     private static function tuyChonCookie(int $het_han = 0): array
     {
         return ['lifetime' => $het_han, 'path' => '/', 'httponly' => true,
@@ -42,7 +40,6 @@ class Phien
         }
     }
 
-    // Gọi ngay sau khi đăng nhập thành công để chống tấn công chiếm phiên
     public function taoLaiMa(): void
     {
         session_regenerate_id(true);
@@ -54,7 +51,6 @@ class Phien
         session_destroy();
     }
 
-    // "Ghi nhớ đăng nhập": giữ cookie phiên 30 ngày
     public function ghiNhoDangNhap(): void
     {
         setcookie(session_name(), session_id(), [
@@ -63,7 +59,6 @@ class Phien
         ]);
     }
 
-    // Thông báo chỉ hiện 1 lần ở trang kế tiếp. $loai là 'ok' hoặc 'loi'
     public function datThongBao(string $loai, string $noi_dung): void
     {
         $this->dat('thong_bao', ['loai' => $loai, 'chu' => $noi_dung]);

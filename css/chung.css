@@ -1,16 +1,15 @@
 
 :root {
-    --bg-pink-cream: #FFF5F7;    /* Hồng kem nhạt cho nền trang */
-    --primary-pink: #F48FB1;     /* Hồng kem chủ đạo */
-    --dark-pink: #D81B60;        /* Hồng đậm cho Logo và Nút nhấn */
-    --hover-pink: #C2185B;       /* Màu Hồng khi rê chuột */
-    --accent-cream: #FCE4EC;     /* Hồng kem phụ cho thanh sub-nav */
-    --text-color: #4A4A4A;       /* Màu chữ chính */
-    --white: #FFFFFF;            /* Trắng thuần */
-    --shadow: 0 4px 12px rgba(216, 27, 96, 0.08); /* Đổ bóng mềm mại */
+    --bg-pink-cream: #FFF5F7;
+    --primary-pink: #F48FB1;
+    --dark-pink: #D81B60;
+    --hover-pink: #C2185B;
+    --accent-cream: #FCE4EC;
+    --text-color: #4A4A4A;
+    --white: #FFFFFF;
+    --shadow: 0 4px 12px rgba(216, 27, 96, 0.08);
 }
 
-/* Reset CSS cơ bản */
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +24,6 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
-
 
 .header-container {
     position: sticky;
@@ -43,7 +41,6 @@ body {
     border-bottom: 2px solid var(--accent-cream);
 }
 
-/* Logo Thương hiệu URA nổi bật góc trái */
 .brand-logo {
     font-size: 28px;
     font-weight: 900;
@@ -60,7 +57,6 @@ body {
     margin-left: 4px;
 }
 
-/* Menu liên kết điều hướng */
 .main-menu {
     list-style: none;
     display: flex;
@@ -79,7 +75,6 @@ body {
     color: var(--dark-pink);
 }
 
-/* Nút Đăng ký / Đăng nhập */
 .btn-auth {
     background-color: var(--dark-pink);
     color: var(--white);
@@ -97,11 +92,10 @@ body {
     transform: translateY(-2px);
 }
 
-
 .sub-navbar {
     background-color: var(--accent-cream);
     display: flex;
-    justify-content: center; /* Đặt thanh tìm kiếm ở giữa */
+    justify-content: center;
     align-items: center;
     padding: 8px 0;
 }
@@ -109,7 +103,7 @@ body {
 .search-form {
     display: flex;
     width: 100%;
-    max-width: 450px; /* Độ rộng ô tìm kiếm */
+    max-width: 450px;
     background: var(--white);
     border-radius: 25px;
     padding: 3px;
@@ -139,7 +133,6 @@ body {
 .search-form button:hover {
     background-color: var(--dark-pink);
 }
-
 
 .main-content {
     flex: 1;

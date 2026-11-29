@@ -1,6 +1,5 @@
 <?php
 
-// Tài khoản nhân viên (quản trị và bán vé) và rạp nơi nhân viên làm việc
 class NhanVien
 {
     private CoSoDuLieu $csdl;

@@ -1,6 +1,5 @@
 <?php
 
-// Vé xem phim: tạo vé, vé của một đơn, soát vé tại cửa phòng chiếu
 class Ve
 {
     private CoSoDuLieu $csdl;
@@ -18,7 +17,7 @@ class Ve
 
     public function xoaTheoDon(int $ma_don): void
     {
-        $this->csdl->chay("DELETE FROM ve WHERE Ma_don = ?", [$ma_don]);   // thu hồi vé để ghế được bán lại
+        $this->csdl->chay("DELETE FROM ve WHERE Ma_don = ?", [$ma_don]);
     }
 
     public function dem(): int
@@ -31,7 +30,6 @@ class Ve
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM ve WHERE Ma_don = ? AND Trang_thai <> 'CHUA_DUNG'", [$ma_don])['n'];
     }
 
-    // Các vé của một đơn, kèm ghế hiển thị sẵn (ten_ghe = hàng + số, ví dụ A5)
     public function layTheoDon(int $ma_don): array
     {
         $ds = $this->csdl->layNhieu("SELECT v.Ma_ve, v.Ma_QR, v.Gia_ve, v.Trang_thai, g.Hang_ghe, g.So_ghe, lg.Ten_loai,
@@ -49,14 +47,11 @@ class Ve
         return $ds;
     }
 
-    // ===== Thống kê của khách =====
-
     public function demCuaKhach(int $ma_khach): int
     {
         return (int)$this->csdl->layMot("SELECT COUNT(*) AS n FROM ve v JOIN don_dat_ve d ON d.Ma_don = v.Ma_don WHERE d.Ma_khach_hang = ?", [$ma_khach])['n'];
     }
 
-    // Phim đã xem = phim có suất chiếu đã kết thúc mà khách có vé
     public function demPhimDaXem(int $ma_khach): int
     {
         return (int)$this->csdl->layMot("SELECT COUNT(DISTINCT sc.Ma_phim) AS n FROM ve v JOIN don_dat_ve d ON d.Ma_don = v.Ma_don
@@ -64,12 +59,9 @@ class Ve
                                          WHERE d.Ma_khach_hang = ? AND sc.Thoi_gian_ket_thuc < NOW()", [$ma_khach])['n'];
     }
 
-    // ===== Soát vé (nhân viên) =====
-
-    // Tìm vé theo mã QR (chuỗi dài) hoặc số thứ tự vé; $ma_rap > 0 thì chỉ tìm trong rạp đó
     public function timTheoMa(string $ma, int $ma_rap): ?array
     {
-        $tham_so = [$ma, ctype_digit($ma) ? (int)$ma : 0];   // chỉ coi là số vé khi nhập toàn chữ số (tránh nhầm với mã QR dạng hex)
+        $tham_so = [$ma, ctype_digit($ma) ? (int)$ma : 0];
         $loc_rap = "";
         if ($ma_rap > 0) {
             $loc_rap = " AND ph.Ma_rap = ?";
@@ -92,8 +84,6 @@ class Ve
         return $ve;
     }
 
-    // Đổi vé sang "Đã dùng". Điều kiện Trang_thai = 'CHUA_DUNG' đảm bảo mỗi vé chỉ soát được 1 lần.
-    // Trả về false nếu vé đã được soát trước đó
     public function xacNhanSoat(int $ma_ve, int $ma_nhan_vien): bool
     {
         return $this->csdl->chay("UPDATE ve SET Trang_thai = 'DA_DUNG', Ma_nhan_vien_soat = ?, Thoi_gian_soat = NOW()

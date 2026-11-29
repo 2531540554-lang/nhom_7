@@ -1,12 +1,5 @@
 <?php
 
-// Đọc file giao diện .html và điền dữ liệu vào. Cú pháp trong file .html:
-//   {{ten}}                  in giá trị (tự chống XSS). Truy cập con bằng dấu chấm: {{phim.ten_phim}}
-//   {{ten|tien}}             in giá trị sau khi đổi định dạng (tien, ngay, ngay_gio, gio, chu_hoa, ten_tt, mau_tt, phuong_thuc, anh_quan_tri)
-//   {{{ten}}}                in nguyên văn, KHÔNG chống XSS (chỉ dùng cho HTML do chính mình tạo ra)
-//   {{#ds}} ... {{/ds}}      nếu ds là danh sách: lặp mỗi phần tử một lần; nếu là giá trị đúng: hiện 1 lần
-//   {{^ds}} ... {{/ds}}      hiện khi ds rỗng / sai / không có
-//   {{> khach/the_phim}}     chèn file giaodien/khach/the_phim.html
 class MauHtml
 {
     private const MAU_THE = '/\{\{\{\s*([^{}]+?)\s*\}\}\}|\{\{\s*([#^\/>]?)\s*([^{}]+?)\s*\}\}/';
@@ -22,19 +15,16 @@ class MauHtml
         'TIEN_MAT' => 'Tiền mặt', 'THE' => 'Thẻ ngân hàng (POS)', 'CHUYEN_KHOAN' => 'Chuyển khoản / QR', 'ONLINE' => 'Thanh toán online',
     ];
 
-    private array $da_doc = [];   // các file đã đọc và phân tích (đọc 1 lần dùng nhiều lần)
+    private array $da_doc = [];
 
     public function __construct(private string $thu_muc)
     {
     }
 
-    // Đọc giaodien/{ten_tep}.html và điền dữ liệu, trả về chuỗi HTML
     public function dung(string $ten_tep, array $du_lieu): string
     {
         return $this->ve($this->layCay($ten_tep), [$du_lieu]);
     }
-
-    // ===== Định dạng dùng chung (cả controller cũng dùng) =====
 
     public static function tien(mixed $so): string
     {
@@ -56,8 +46,6 @@ class MauHtml
         return self::PHUONG_THUC[$ma] ?? $ma;
     }
 
-    // ===== Đọc và phân tích file mẫu =====
-
     private function layCay(string $ten_tep): array
     {
         if (!isset($this->da_doc[$ten_tep])) {
@@ -69,7 +57,6 @@ class MauHtml
         return $this->da_doc[$ten_tep];
     }
 
-    // Biến chuỗi HTML thành cây các "nút": chữ thường, biến, khối lặp...
     private function phanTich(string $mau): array
     {
         preg_match_all(self::MAU_THE, $mau, $cac_the, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
@@ -89,13 +76,13 @@ class MauHtml
             }
             $vi_tri = $bat_dau + strlen($the[0][0]);
 
-            if ($the[1][1] >= 0) {                        // {{{ten}}}
+            if ($the[1][1] >= 0) {
                 $cac_nut[] = ['bien', trim($the[1][0]), true];
                 continue;
             }
             $loai = $the[2][0];
             $ten = trim($the[3][0]);
-            if ($loai === '/') {                          // hết khối hiện tại
+            if ($loai === '/') {
                 return $cac_nut;
             } elseif ($loai === '#') {
                 $cac_nut[] = ['khoi', $ten, $this->xayCay($mau, $cac_the, $thu_tu, $vi_tri)];
@@ -112,9 +99,6 @@ class MauHtml
         }
         return $cac_nut;
     }
-
-    // ===== Điền dữ liệu =====
-    // $ngan_xep: danh sách dữ liệu, phần tử cuối là dữ liệu của vòng lặp đang chạy; tên không có thì tìm ở phần tử trước nó
 
     private function ve(array $cac_nut, array $ngan_xep): string
     {
@@ -139,7 +123,6 @@ class MauHtml
         return $kq;
     }
 
-    // Một khối {{#x}} chạy mấy lần, mỗi lần với dữ liệu nào (null = giữ nguyên dữ liệu hiện tại)
     private function cacLanLap(mixed $gia_tri): array
     {
         if (empty($gia_tri)) {
@@ -148,13 +131,12 @@ class MauHtml
         if (!is_array($gia_tri)) {
             return [null];
         }
-        if ($gia_tri === array_values($gia_tri)) {       // danh sách: mỗi phần tử một lần
+        if ($gia_tri === array_values($gia_tri)) {
             return array_map(fn($muc) => is_array($muc) ? $muc : ['.' => $muc], $gia_tri);
         }
-        return [$gia_tri];                                // một nhóm dữ liệu
+        return [$gia_tri];
     }
 
-    // Tìm giá trị theo tên (hỗ trợ a.b.c), từ dữ liệu trong cùng ra ngoài
     private function tim(string $ten, array $ngan_xep): mixed
     {
         $cac_phan = $ten === '.' ? ['.'] : explode('.', $ten);
@@ -200,7 +182,6 @@ class MauHtml
             case 'ten_tt':       return self::tenTrangThai($chu);
             case 'mau_tt':       return self::mauTrangThai($chu);
             case 'phuong_thuc':  return self::tenPhuongThuc($chu);
-            // Ảnh poster do quản trị tải lên nằm ở thư mục gốc web, nên trang quản trị phải lùi lên 1 cấp
             case 'anh_quan_tri': return ($chu !== '' && !preg_match('#^https?://#', $chu)) ? '../' . $chu : $chu;
         }
         return $chu;

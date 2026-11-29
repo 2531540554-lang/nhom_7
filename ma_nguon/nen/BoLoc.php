@@ -1,6 +1,5 @@
 <?php
 
-// Gom các điều kiện WHERE (kèm tham số) khi tìm kiếm / lọc, đỡ phải nối chuỗi SQL bằng tay
 class BoLoc
 {
     private array $cac_dieu_kien = [];
@@ -18,7 +17,6 @@ class BoLoc
         return count($this->cac_dieu_kien) > 0;
     }
 
-    // Trả về "WHERE a AND b ..." hoặc chuỗi rỗng nếu chưa có điều kiện nào
     public function where(): string
     {
         return $this->cac_dieu_kien ? 'WHERE ' . implode(' AND ', $this->cac_dieu_kien) : '';

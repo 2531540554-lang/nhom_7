@@ -1,6 +1,5 @@
 <?php
 
-
 class SuatChieu
 {
     private CoSoDuLieu $csdl;
@@ -34,7 +33,6 @@ class SuatChieu
                                     WHERE sc.Ma_suat_chieu = ?", [$ma_suat]);
     }
 
-    // Sơ đồ ghế của suất chiếu. da_ban = 1 nếu ghế đã có vé hoặc ghế không dùng được
     public function laySoDoGhe(int $ma_suat): array
     {
         return $this->csdl->layNhieu("SELECT g.Ma_ghe, g.Hang_ghe, g.So_ghe, lg.Ten_loai, sc.Gia_co_ban + lg.Phu_thu AS gia_ve,
@@ -45,7 +43,6 @@ class SuatChieu
                                       WHERE sc.Ma_suat_chieu = ? ORDER BY g.Hang_ghe, g.So_ghe", [$ma_suat]);
     }
 
-    // Trong các ghế khách tick, chỉ giữ ghế còn trống và suất còn mở bán. Trả về danh sách mã ghế
     public function layMaGheConTrong(int $ma_suat, array $ds_ghe): array
     {
         $ds = $this->csdl->layNhieu("SELECT g.Ma_ghe FROM suat_chieu sc JOIN ghe g ON g.Ma_phong = sc.Ma_phong
@@ -55,7 +52,6 @@ class SuatChieu
         return array_map('intval', array_column($ds, 'ma_ghe'));
     }
 
-    // Thông tin các ghế trong giỏ: chỉ giữ suất còn mở bán và ghế còn dùng được
     public function layGheTrongGio(int $ma_suat, array $ds_ghe): array
     {
         return $this->csdl->layNhieu("SELECT g.Ma_ghe, g.Hang_ghe, g.So_ghe, lg.Ten_loai, sc.Gia_co_ban + lg.Phu_thu AS gia_ve,
@@ -70,9 +66,6 @@ class SuatChieu
                                       ORDER BY g.Hang_ghe, g.So_ghe", [$ma_suat]);
     }
 
-    // ===== Quầy vé (nhân viên) =====
-
-    // Các suất chiếu hôm nay. $ma_rap = 0 nghĩa là không giới hạn rạp
     public function layHomNay(int $ma_rap): array
     {
         $loc = (new BoLoc())->them("sc.Trang_thai = 'MO_BAN'")->them("DATE(sc.Thoi_gian_bat_dau) = CURDATE()");
@@ -80,7 +73,6 @@ class SuatChieu
         return $this->laySuatKemTinhTrangGhe($loc);
     }
 
-    // Các suất chiếu của một ngày (lọc thêm theo tên phim)
     public function layTheoNgay(string $ngay, string $tu_khoa, int $ma_rap): array
     {
         $loc = (new BoLoc())->them("sc.Trang_thai = 'MO_BAN'")->them("DATE(sc.Thoi_gian_bat_dau) = ?", [$ngay]);
@@ -91,7 +83,6 @@ class SuatChieu
         return $this->laySuatKemTinhTrangGhe($loc);
     }
 
-    // Suất chiếu để bán vé: phải đang mở bán, chưa chiếu quá 15 phút, và thuộc rạp của nhân viên
     public function layDeBanVe(int $ma_suat, int $ma_rap): ?array
     {
         $loc = (new BoLoc())
@@ -105,7 +96,6 @@ class SuatChieu
                                     " . $loc->where(), $loc->thamSo());
     }
 
-    // Giá vé của các ghế đã chọn, luôn lấy lại từ CSDL (không tin dữ liệu từ trình duyệt)
     public function layGiaGhe(int $ma_suat, array $ds_ghe): array
     {
         return $this->csdl->layNhieu("SELECT g.Ma_ghe, sc.Gia_co_ban + lg.Phu_thu AS gia_ve
@@ -115,9 +105,6 @@ class SuatChieu
                                         AND g.Ma_ghe IN (" . $this->dsSoDeDungTrongIn($ds_ghe) . ")", [$ma_suat]);
     }
 
-    // ===== Hàm phụ =====
-
-    // Danh sách suất chiếu kèm số ghế còn trống và 3 cờ trạng thái: da_chieu / het_ve / con_ve
     private function laySuatKemTinhTrangGhe(BoLoc $loc): array
     {
         $ds = $this->csdl->layNhieu(
@@ -140,7 +127,6 @@ class SuatChieu
         return $ds;
     }
 
-    // Nhân viên chỉ thao tác trong rạp của mình ($ma_rap = 0: không giới hạn)
     private function gioiHanRap(BoLoc $loc, int $ma_rap): void
     {
         if ($ma_rap > 0) {
@@ -148,7 +134,6 @@ class SuatChieu
         }
     }
 
-    // Đổi mảng mã (số) thành chuỗi "1,2,3" để dùng trong IN (...). Chỉ chứa số nguyên nên an toàn. Mảng rỗng -> "NULL"
     private function dsSoDeDungTrongIn(array $ds): string
     {
         return $ds ? implode(',', array_map('intval', $ds)) : 'NULL';
