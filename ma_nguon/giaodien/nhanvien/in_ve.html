@@ -28,9 +28,9 @@
 </div>
 {{/cac_ve}}
 {{^cac_ve}}<p class="rong">Đơn này không còn vé (đơn đã hủy).</p>{{/cac_ve}}
-
+<div id="bao-in" class="thong-bao ok khong-in" style="display:none">Đã gửi lệnh in vé.</div>
 <div class="hang-nut khong-in">
-    {{#co_ve}}<button type="button" class="nut chinh" onclick="window.print()">🖨️ In vé</button>{{/co_ve}}
+    {{#co_ve}}<button type="button" class="nut chinh" onclick="document.getElementById('bao-in').style.display='block'">🖨️ In vé</button>{{/co_ve}}
     <a href="index.php?trang=ban_ve" class="nut">Bán đơn tiếp theo</a>
     <a href="index.php?trang=don_ban" class="nut">Danh sách đơn</a>
 </div>

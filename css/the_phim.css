@@ -19,12 +19,33 @@
         .the-danh-gia { max-width: 900px; background: #fff; border: 1px solid #F8BBD0; border-radius: 10px; padding: 12px 18px; margin-bottom: 10px; }
         .rap-box { background: #fff; border: 1px solid #F8BBD0; border-radius: 12px; padding: 15px 20px; margin-bottom: 14px; max-width: 900px; }
         .bang { width: 100%; border-collapse: collapse; margin: 10px 0; } .bang th, .bang td { border: 1px solid #F8BBD0; padding: 8px 12px; text-align: left; }
-        .so-do-ghe { max-width: 700px; } .man-hinh { background: #F48FB1; color: #fff; text-align: center; padding: 6px; border-radius: 0 0 40px 40px; margin: 15px 0; }
-        .ghe-hang { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; } .ghe-hang b { width: 22px; }
-        .ghe input { display: none; } .ghe span { display: inline-block; min-width: 46px; padding: 8px 0; text-align: center; border: 2px solid #F48FB1; border-radius: 6px; cursor: pointer; background: #fff; }
-        .ghe.vip span { border-color: #FB8C00; } .ghe.doi span { border-color: #1E88E5; }
+        /* ===== SƠ ĐỒ GHẾ ===== */
+        .so-do-ghe { --ghe-w: 52px; --ghe-gap: 6px; max-width: 820px; overflow-x: auto; padding-bottom: 6px; }
+
+        .man-hinh { background: #F48FB1; color: #fff; text-align: center; padding: 6px; border-radius: 0 0 40px 40px; margin: 15px 0 25px; letter-spacing: 3px; font-weight: bold; }
+
+        .ghe-hang { display: flex; gap: var(--ghe-gap); align-items: center; margin-bottom: var(--ghe-gap); }
+        .ghe-hang b { width: 22px; flex-shrink: 0; }
+
+        .ghe input { display: none; }
+.ghe span {
+    display: block; box-sizing: border-box;
+    width: var(--ghe-w); padding: 8px 0; text-align: center;
+    border: 2px solid #F48FB1; border-radius: 8px; background: #fff;
+    cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s;
+}
+       .ghe span:hover { transform: translateY(-2px); box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+
+/* VIP */
+        .ghe.vip span { border-color: #FB8C00; background: #FFF8E1; }
+
+/* Ghế đôi: rộng bằng 2 ghế đơn + 1 khoảng cách, nằm giữa hàng */
+        .ghe.doi span { width: calc(var(--ghe-w) * 2 + var(--ghe-gap)); border-color: #1E88E5; background: #E3F2FD; }
+        .ghe-hang b + .ghe.doi { margin-left: calc((var(--ghe-w) + var(--ghe-gap)) / 2); }
+
+/* Đã chọn / đã bán */
         .ghe input:checked + span { background: #D81B60; color: #fff; border-color: #D81B60; }
-        .ghe.ban span { background: #ddd; color: #999; border-color: #ccc; cursor: not-allowed; }
+        .ghe.ban span { background: #ddd; color: #999; border-color: #ccc; cursor: not-allowed; text-decoration: line-through; transform: none; box-shadow: none; }
         .user-action { display: flex; align-items: center; gap: 12px; }
 .customer-dashboard {
     display: flex;

@@ -5,9 +5,11 @@
             <div>
             {{#suat}}
                 <a class="nut" href="index.php?trang=chon_ghe&amp;suat={{ma_suat_chieu}}">
-                    {{thoi_gian_bat_dau|ngay_gio}} - {{ten_phong}} ({{loai_phong}}) - từ {{gia_co_ban|tien}}</a>
+                    {{thoi_gian_bat_dau|ngay}}<br>
+                    {{thoi_gian_bat_dau|gio}} - {{ten_phong}} ({{loai_phong}})</a>
             {{/suat}}
             </div></div>
     {{/cac_rap}}
     {{^cac_rap}}<p>Hiện chưa có suất chiếu nào.</p>{{/cac_rap}}
 </main>
+
